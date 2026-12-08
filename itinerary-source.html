@@ -19,7 +19,7 @@
   --blue:#244b67;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{
   margin:0;
   background:linear-gradient(135deg,#1f211b,#34372c);
@@ -66,6 +66,19 @@ body{
   font-size:13px;
   font-weight:700;
 }
+.nav button{
+  position:sticky;
+  left:0;
+  z-index:1;
+  margin:0 3px;
+  padding:8px 12px;
+  border:0;
+  border-radius:999px;
+  background:var(--gold2);
+  color:var(--ink);
+  font:700 13px/1.45 Arial,Helvetica,sans-serif;
+  cursor:pointer;
+}
 .wrapper{
   max-width:1220px;
   margin:auto;
@@ -79,6 +92,15 @@ body{
   padding:20px;
   box-shadow:0 10px 28px rgba(0,0,0,.22);
 }
+.day-plan{
+  margin:12px 0;
+  padding:12px;
+  border-left:4px solid transparent;
+  border-radius:12px;
+  background:var(--card2);
+}
+.section.is-past,.day-plan.is-past{background:#eee3cf}
+.section.is-current,.day-plan[aria-current="date"]{outline:2px solid #947141;outline-offset:-2px}
 .title{
   color:var(--brown);
   font-size:22px;
@@ -109,6 +131,7 @@ body{
 }
 .badge.green{background:#dcebd8;color:#176b2b}
 .badge.blue{background:#dce8ee;color:#244b67}
+.badge.today{margin-inline-start:8px;vertical-align:middle}
 a{color:#0b5c89;font-weight:800}
 hr{border:none;border-top:1px solid rgba(110,61,29,.25);margin:18px 0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
@@ -174,12 +197,13 @@ hr{border:none;border-top:1px solid rgba(110,61,29,.25);margin:18px 0}
 </header>
 
 <nav class="nav">
+<button id="jump-today" type="button" hidden>Today</button>
 <a href="#flights">Flights</a>
+<a href="#car">Car</a>
 <a href="#insurance">Insurance</a>
 <a href="#newyork">New York</a>
 <a href="#mobile-data">Orange eSIM</a>
 <a href="#weather">Weather</a>
-<a href="#car">Car</a>
 <a href="#sabie">Sabie</a>
 <a href="#kruger">Kruger</a>
 <a href="#drakensberg">Drakensberg</a>
@@ -212,7 +236,7 @@ Realistic usable city time after arrival / airport transfer / security return: <
 <span class="big">Practical Notes:</span> Leave generous time to return to EWR for international departure.
 </div>
 <br>
-<span class="big">Return:</span><br>
+<span class="big" id="return-flights">Return:</span><br>
 Jan 17 — Johannesburg (JNB) → Frankfurt (FRA) — LH 573 — Depart 19:45 — Arrive 05:30 (+1)<br>
 Jan 18 — Frankfurt (FRA) → Houston (IAH) — UA 8866 (operated by Lufthansa) — Depart 10:00 — Arrive 14:00<br>
 Jan 19 — Houston (IAH) → Managua (MGA) — UA 1432 — Depart 09:54 — Arrive 13:18<br><br>
@@ -260,12 +284,12 @@ Confirmed at Holiday Inn Express Hotel &amp; Suites Houston North Intercontinent
 <div class="info"><b>Private documents:</b> the original insurance fulfilment document, Confirmation of Coverage and all four ID cards are kept in Gmail rather than published on this public itinerary. Search the WorldTrips fulfilment email dated Oct 28, 2026.</div>
 </section>
 
-<section class="section">
+<section class="section" id="nicaragua" data-start="2026-12-04">
 <div class="title">Fri Dec 4 — Nicaragua</div>
 <p><b>Actual expenses:</b> Shuttle US$35 and dinner C$2,000. <a href="#actual-spending">See the spending log</a>.</p>
 </section>
 
-<section class="section">
+<section class="section" id="houston-outbound" data-start="2026-12-05" data-end="2026-12-06">
 <div class="title">Sat Dec 5–Sun Dec 6 — Houston Airport Marriott (1 Night)</div>
 <p><a href="#us-esim">Nomad US mobile data setup</a></p>
 <span class="big">Accommodation:</span> Houston Airport Marriott at George Bush Intercontinental<br>
@@ -278,7 +302,7 @@ Confirmed at Holiday Inn Express Hotel &amp; Suites Houston North Intercontinent
 <div class="info">Overnight during layover — airport-connected convenience</div>
 </section>
 
-<section class="section" id="newyork">
+<section class="section" id="newyork" data-start="2026-12-06">
 <div class="title">Sun Dec 6 — New York / Manhattan Stopover</div>
 <div class="badges"><span class="badge blue">10 HR 20 MIN FLIGHT GAP</span><span class="badge">ABOUT 5–6 USABLE CITY HOURS</span><span class="badge green">NJ TRANSIT — SIMPLEST OPTION</span></div>
 <span class="big">Arrival:</span> Newark (EWR) at 10:30 from Houston<br>
@@ -333,7 +357,7 @@ Confirmed at Holiday Inn Express Hotel &amp; Suites Houston North Intercontinent
 <div class="info"><b>Heat priorities:</b> Satara/Orpen, Oudtshoorn, Beaufort West and Pilanesberg/Ukutula deserve active heat planning. <b>Cool layer priorities:</b> Southern Drakensberg, Ermelo, Storms River and some Cape evenings. Recheck the first real daily forecasts from late November onward, then again 5–7 days before each major leg.</div>
 </section>
 
-<section class="section">
+<section class="section" id="johannesburg-arrival" data-start="2026-12-07">
 <div class="title">Mon Dec 7 — Johannesburg Airport Hotel (1 Night)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -387,7 +411,7 @@ Confirmed plan: <b>100 GB of 4G data for 45 days</b> in South Africa. Orange lis
 <div class="info">Fortuner pickup is at <b>20:00 on Dec 7</b>, so the vehicle is available for the early Brakpan Home Affairs trip on Dec 8. Use the linked CFD1FD74 e-Voucher; CF11E9FD is cancelled.</div>
 </section>
 
-<section class="section" id="sabie">
+<section class="section" id="sabie" data-start="2026-12-08" data-end="2026-12-11">
 <div class="title">Tue Dec 8–Fri Dec 11 — Sabie / Panorama Route (3 Nights)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -430,7 +454,8 @@ Sabie Waterfalls<br>
 Moholoholo Animal Rehabilitation Centre (Hoedspruit)<br><br>
 <span class="big">Tickets / Pre-Book:</span><br>
 Graskop Gorge Lift — <a href="https://graskopgorgeliftcompany.co.za/" target="_blank">Website</a><br><br>
-<span class="big">Suggested Day Plans:</span><br><br>
+<span class="big">Suggested Day Plans:</span>
+<div class="day-plan" id="sabie-dec-8" data-date="2026-12-08">
 <span class="dayhead">Tue Dec 8 — Brakpan Home Affairs + Transfer to Sabie:</span><br>
 <div class="info" id="malateq">
   <b>Malateq — first dose Tue Dec 8 at 7:00 a.m. SAST with breakfast.</b><br>
@@ -454,7 +479,10 @@ After Home Affairs, head east toward Sabie. Allow time for the shopping stop and
 </div>
 <span class="big">Contingency Option — Do not force the drive:</span><br>
 If Home Affairs finishes too late, the queue runs beyond expectations, or fatigue makes the Sabie drive a poor idea, stay one extra night in the Brakpan / East Rand area or break the drive farther east. Continue to Sabie early on Dec 9. <b>No replacement accommodation is booked yet.</b><br>
-If this contingency is used, the Sabie sightseeing plan compresses to Dec 9–10 and the lower-priority stop should be dropped rather than overpacking the two days.<br><br>
+If this contingency is used, the Sabie sightseeing plan compresses to Dec 9–10 and the lower-priority stop should be dropped rather than overpacking the two days.
+</div>
+
+<div class="day-plan" id="sabie-dec-9" data-date="2026-12-09">
 <span class="dayhead">Wed Dec 9 — Main Panorama / Wildlife Day:</span><br>
 <div class="info"><b>Dec 9 at 7:00 a.m. SAST</b> — Malateq with breakfast.</div>
 If you reached Sabie on Dec 8: Bourke's Luck Potholes, Three Rondavels / Blyde Canyon viewpoints, and Moholoholo.<br>
@@ -462,7 +490,10 @@ If you overnighted near Brakpan instead: drive to Sabie first, then keep the aft
 <span class="big">Google Maps Route:</span> <a href="https://maps.app.goo.gl/ncDuqpgmRyCtrfUXA" target="_blank">Open Route</a><br>
 <span class="big">Driving Time:</span> <span class="big">4 hr 2 min</span> (round trip)<br>
 <span class="big">Distance:</span> <span class="big">284 km</span> (round trip)<br>
-This is the bigger day: animals + major scenery<br><br>
+This is the bigger day: animals + major scenery
+</div>
+
+<div class="day-plan" id="sabie-dec-10" data-date="2026-12-10">
 <span class="dayhead">Thu Dec 10 — Panorama Route / Graskop Day:</span><br>
 <div class="info"><b>Dec 10 at 7:00 a.m. SAST</b> — Malateq with breakfast.</div>
 Graskop Gorge Lift<br>
@@ -475,10 +506,16 @@ Lisbon Falls<br>
 <span class="big">Distance:</span> <span class="big">49.5 km</span> (round trip)<br>
 Optional: Pinnacle Rock if energy and time still feel good<br>
 This is the lighter, closer-in day before Kruger
+</div>
+
+<div class="day-plan" id="sabie-dec-11" data-date="2026-12-11">
+<span class="dayhead">Fri Dec 11 — Sabie checkout and transfer to Skukuza</span><br>
+Check out of Wild Forest Inn by 10:00. <a href="#kruger">Open the Skukuza plan for the route, gate information and booking details</a>.
+</div>
 <div class="info">Continue Full Trip Car Hire</div>
 </section>
 
-<section class="section" id="kruger">
+<section class="section" id="kruger" data-start="2026-12-11">
 <div class="title">Fri Dec 11 — Kruger National Park — Skukuza (1 Night)</div>
 <div class="info"><b>Dec 11 at 7:00 a.m. SAST</b> — Malateq with breakfast.</div>
 <div class="traffic-links">
@@ -509,7 +546,7 @@ Roads To Use: R536 and Skukuza Road
 <div class="info">Self-drive safari begins</div>
 </section>
 
-<section class="section">
+<section class="section" id="satara" data-start="2026-12-12" data-end="2026-12-14">
 <div class="title">Sat Dec 12–Mon Dec 14 — Kruger National Park — Satara (2 Nights)</div>
 <div class="info"><b>Dec 12 and 13 at 7:00 a.m. SAST</b> — Malateq with breakfast.</div>
 <div class="traffic-links">
@@ -536,7 +573,7 @@ Approx 20:00 departure<br>
 <div class="info">Prime Big-5 central Kruger area</div>
 </section>
 
-<section class="section">
+<section class="section" id="orpen" data-start="2026-12-14">
 <div class="title">Mon Dec 14 — Kruger National Park — Orpen (1 Night)</div>
 <div class="info"><b>Dec 14 at 7:00 a.m. SAST</b> — Malateq with breakfast.</div>
 <div class="traffic-links">
@@ -560,7 +597,7 @@ Destination: Orpen Rest Camp<br>
 Roads To Use: Orpen–Satara Rd / H7
 </section>
 
-<section class="section">
+<section class="section" id="ermelo" data-start="2026-12-15">
 <div class="title">Tue Dec 15 — Ermelo Stopover (1 Night)</div>
 <div class="info"><b>Dec 15 at 7:00 a.m. SAST</b> — Malateq with breakfast.</div>
 <div class="traffic-links">
@@ -585,7 +622,7 @@ Destination: 44 On Ennis Guest Lodge — Ermelo<br>
 Roads To Use: R40 and R38
 </section>
 
-<section class="section">
+<section class="section" id="spion-kop" data-start="2026-12-16" data-end="2026-12-17">
 <div class="title">Wed Dec 16–Thu Dec 17 — Spion Kop Lodge (1 Night)</div>
 <div class="info"><b>Dec 16 at 7:00 a.m. SAST</b> — Malateq with breakfast.</div>
 <div class="traffic-links">
@@ -610,7 +647,7 @@ Destination: Spion Kop Lodge — Winterton<br>
 Roads To Use: N11
 </section>
 
-<section class="section" id="drakensberg">
+<section class="section" id="drakensberg" data-start="2026-12-17" data-end="2026-12-21">
 <div class="title">Thu Dec 17–Mon Dec 21 — Drakensberg (4 Nights)</div>
 <div class="info"><b>Dec 17–20 at 7:00 a.m. SAST</b> — Malateq with breakfast.</div>
 <div class="traffic-links">
@@ -649,7 +686,7 @@ Phone: +27 73 696 6782<br>
 <span class="small">Distance basis: <a href="https://www.drakensberggardensfairways.co.za/media/doc/12u/map__directions.pdf" target="_blank">published resort directions</a> place the entrance 29 km along Drakensberg Gardens Road, with its turnoff about 4 km outside Underberg. Confirm the meeting time, current venue and entrance using the contact number before travelling.</span>
 </section>
 
-<section class="section" id="empangeni">
+<section class="section" id="empangeni" data-start="2026-12-21" data-end="2026-12-26">
 <div class="title">Mon Dec 21–Sat Dec 26 — Empangeni / Hluhluwe / St Lucia / Richards Bay (5 Nights)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -684,7 +721,7 @@ Sunday — 8:30 AM<br>
 Distance: ~2 km from accommodation
 </section>
 
-<section class="section">
+<section class="section" id="kokstad" data-start="2026-12-26" data-end="2026-12-27">
 <div class="title">Sat Dec 26–Sun Dec 27 — Kokstad (1 Night)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -709,7 +746,7 @@ Roads To Use: N2<br>
 Note: This route has tolls
 </section>
 
-<section class="section">
+<section class="section" id="beacon-bay" data-start="2026-12-27" data-end="2026-12-28">
 <div class="title">Sun Dec 27–Mon Dec 28 — Beacon Bay / East London (1 Night)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -738,7 +775,7 @@ Property is at the junction of Plover Crescent and Flamingo Crescent<br>
 11 Flamingo Crescent
 </section>
 
-<section class="section">
+<section class="section" id="kenton-on-sea" data-start="2026-12-28" data-end="2026-12-30">
 <div class="title">Mon Dec 28–Wed Dec 30 — Kenton-on-Sea (2 Nights)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -761,7 +798,7 @@ Destination: Kenton-on-Sea, 6191, South Africa<br>
 Roads To Use: R72
 </section>
 
-<section class="section" id="gardenroute">
+<section class="section" id="gardenroute" data-start="2026-12-30" data-end="2026-12-31">
 <div class="title">Wed Dec 30–Thu Dec 31 — Storms River (1 Night)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -797,7 +834,7 @@ Short coastal hikes<br><br>
 SANParks Entry (Garden Route NP) — <a href="https://www.sanparks.org/tickets" target="_blank">Buy Online</a>
 </section>
 
-<section class="section">
+<section class="section" id="knysna" data-start="2026-12-31" data-end="2027-01-02">
 <div class="title">Thu Dec 31–Sat Jan 2 — Knysna / Robberg / Knysna Heads (2 Nights)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -841,7 +878,7 @@ Allow about 6½–7½ hours including breaks and holiday traffic. These are area
 <span class="small">Planning reference: <a href="https://www.rome2rio.com/s/Knysna/Constantia-Western-Cape-South-Africa" target="_blank">Knysna → Constantia</a> lists approximately 489 km / 5 hr 21 min to the area; the allowance above includes the final local approach.</span>
 </section>
 
-<section class="section" id="capetown">
+<section class="section" id="capetown" data-start="2027-01-02" data-end="2027-01-08">
 <div class="title">Sat Jan 2–Fri Jan 8 — Cape Town (6 Nights)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -874,7 +911,7 @@ Saturday — 9:00 AM<br>
 Address: 76 Janssens Avenue or 3 Barlinka Rd (2 entrances), Table View, Cape Town, 7441
 </section>
 
-<section class="section" id="return">
+<section class="section" id="return" data-start="2027-01-08" data-end="2027-01-10">
 <div class="title">Fri Jan 8–Sun Jan 10 — Oudtshoorn / Cango Caves (2 Nights)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -905,7 +942,7 @@ Cango Caves — <a href="https://www.webtickets.co.za/v2/Event.aspx?itemid=15155
 Then drive onward to Beaufort West
 </section>
 
-<section class="section">
+<section class="section" id="beaufort-west" data-start="2027-01-10" data-end="2027-01-11">
 <div class="title">Sun Jan 10–Mon Jan 11 — Beaufort West (1 Night)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -926,7 +963,7 @@ Destination: 17 Weideman St, Beaufort West<br>
 Roads To Use: N12
 </section>
 
-<section class="section">
+<section class="section" id="bloemfontein" data-start="2027-01-11" data-end="2027-01-12">
 <div class="title">Mon Jan 11–Tue Jan 12 — Bloemfontein (1 Night)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -949,7 +986,7 @@ Destination: 136 Haldon Rd, Gardenia Park, Bloemfontein<br>
 Roads To Use: N1
 </section>
 
-<section class="section">
+<section class="section" id="benoni" data-start="2027-01-12" data-end="2027-01-14">
 <div class="title">Tue Jan 12–Thu Jan 14 — Benoni (Luke Meyer) (2 Nights)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -975,7 +1012,7 @@ Convenient positioning before heading to Pilanesberg / Sun City<br>
 No accommodation cost for these nights
 </section>
 
-<section class="section">
+<section class="section" id="pilanesberg" data-start="2027-01-14" data-end="2027-01-16">
 <div class="title">Thu Jan 14–Sat Jan 16 — Two Wild Olives — Shumba Self-Catering Unit (2 Nights)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -1018,7 +1055,7 @@ Note: This route has tolls.
 <div class="info">Sun City full day Thursday, Pilanesberg full day Friday, lighter Pilanesberg Saturday morning, then Ukutula for the final night.</div>
 </section>
 
-<section class="section">
+<section class="section" id="ukutula" data-start="2027-01-16" data-end="2027-01-17">
 <div class="title">Sat Jan 16–Sun Jan 17 — Ukutula Lion Lodge & Research Centre (1 Night)</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -1054,12 +1091,12 @@ Meals must be booked at least 1 day before arrival.<br><br>
 Lion Walk at 08:00, then leave Ukutula for OR Tambo with plenty of margin.<br>
 Ukutula → OR Tambo: about 165 km; allow roughly 2½–3 hours.<br>
 CarFlexi return booking shows 17:30, but plan an earlier return for the 19:45 LH573 departure.
-<div class="info">Final-trip sequence: Predator Tour Saturday afternoon, overnight at Ukutula, Lion Walk Sunday morning, then OR Tambo for the evening flight.</div>
+<div class="info">Final-trip sequence: Predator Tour Saturday afternoon, overnight at Ukutula, Lion Walk Sunday morning, then OR Tambo for the evening flight. <a href="#return-flights">Return flight details</a>.</div>
 </section>
 
-<section class="section" id="houstonreturn">
+<section class="section" id="houstonreturn" data-start="2027-01-18" data-end="2027-01-19">
 <div class="title">Mon Jan 18–Tue Jan 19 — Houston Return Overnight (1 Night)</div>
-<p><a href="#us-esim">Nomad US mobile data setup</a></p>
+<p><a href="#us-esim">Nomad US mobile data setup</a> · <a href="#return-flights">Return flight details</a></p>
 <div class="badges"><span class="badge green">CONFIRMED</span><span class="badge blue">FREE IAH SHUTTLE</span><span class="badge">BREAKFAST INCLUDED</span></div>
 <span class="big">Hotel:</span> Holiday Inn Express Hotel &amp; Suites Houston North Intercontinental by IHG<br>
 <span class="big">Address:</span> 125 Airtex Drive, Houston, TX 77090, United States<br>
@@ -1307,5 +1344,76 @@ Save PDFs + screenshots on phone and have passports available when entering park
 </section>
 
 </div>
+<script>
+(() => {
+  const tripDate = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Johannesburg', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  const stops = [...document.querySelectorAll('.section[data-start]')];
+  const dayPlans = [...document.querySelectorAll('.day-plan[data-date]')];
+  const todayButton = document.getElementById('jump-today');
+  const todayBadge = document.createElement('span');
+  todayBadge.className = 'badge green today';
+  todayBadge.textContent = 'Today';
+
+  let shownDate;
+  let currentStop;
+  let currentDayPlan;
+
+  function updateTripDate() {
+    const parts = Object.fromEntries(tripDate.formatToParts().map(({type, value}) => [type, value]));
+    const date = `${parts.year}-${parts.month}-${parts.day}`;
+    if (date === shownDate) return false;
+    shownDate = date;
+
+    currentDayPlan = dayPlans.find(plan => plan.dataset.date === date);
+    // An explicit day plan takes precedence on shared dates, including Sabie checkout.
+    currentStop = currentDayPlan?.closest('.section') || stops.findLast(stop => {
+      const {start, end = start} = stop.dataset;
+      return start <= date && date <= end;
+    });
+
+    for (const stop of stops) {
+      stop.classList.toggle('is-past', (stop.dataset.end || stop.dataset.start) < date);
+      stop.classList.toggle('is-current', stop === currentStop);
+    }
+    for (const plan of dayPlans) {
+      plan.classList.toggle('is-past', plan.dataset.date < date);
+      if (plan === currentDayPlan) plan.setAttribute('aria-current', 'date');
+      else plan.removeAttribute('aria-current');
+    }
+    if (currentStop) currentStop.querySelector('.title').append(todayBadge);
+    else todayBadge.remove();
+    todayButton.hidden = !currentStop;
+    return true;
+  }
+
+  function jumpTo(target) {
+    target?.scrollIntoView({block: 'start', behavior: 'instant'});
+  }
+
+  function resumeItinerary() {
+    if (updateTripDate()) jumpTo(currentStop);
+  }
+
+  todayButton.addEventListener('click', () => {
+    updateTripDate();
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    jumpTo(currentDayPlan || currentStop);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') resumeItinerary();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) resumeItinerary();
+  });
+
+  updateTripDate();
+  requestAnimationFrame(() => {
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (!location.hash && navigation?.type !== 'back_forward') jumpTo(currentStop);
+  });
+})();
+</script>
 </body>
 </html>
