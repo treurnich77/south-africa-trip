@@ -1329,7 +1329,7 @@ Save PDFs + screenshots on phone and have passports available when entering park
   let currentDayPlan;
 
   function updateTripDate() {
-    const parts = Object.fromEntries(tripDate.formatToParts().map(({type, value}) => [type, value]));
+    const parts = Object.fromEntries(tripDate.formatToParts(new Date()).map(({type, value}) => [type, value]));
     const date = `${parts.year}-${parts.month}-${parts.day}`;
     if (date === shownDate) return false;
     shownDate = date;
@@ -1356,18 +1356,19 @@ Save PDFs + screenshots on phone and have passports available when entering park
     return true;
   }
 
-  function jumpTo(target) {
+  function jumpToToday() {
+    const target = currentDayPlan || currentStop;
     target?.scrollIntoView({block: 'start', behavior: 'instant'});
   }
 
   function resumeItinerary() {
-    if (updateTripDate()) jumpTo(currentStop);
+    if (updateTripDate()) jumpToToday();
   }
 
   todayButton.addEventListener('click', () => {
     updateTripDate();
     if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-    jumpTo(currentDayPlan || currentStop);
+    jumpToToday();
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') resumeItinerary();
@@ -1379,7 +1380,7 @@ Save PDFs + screenshots on phone and have passports available when entering park
   updateTripDate();
   requestAnimationFrame(() => {
     const navigation = performance.getEntriesByType('navigation')[0];
-    if (!location.hash && navigation?.type !== 'back_forward') jumpTo(currentStop);
+    if (!location.hash && navigation?.type !== 'back_forward') jumpToToday();
   });
 })();
 </script>
