@@ -15,7 +15,7 @@
 <div class="loading"><b>South Africa Expedition Itinerary</b><br>Loading itinerary…</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(console.error)}
-const itineraryUrl='itinerary-source.html?v=20261209-today';
+const itineraryUrl='itinerary-source.html?v=20261210-skukuza';
 (async()=>{
 try{
 let html=await (await fetch(itineraryUrl,{cache:'no-store'})).text();
