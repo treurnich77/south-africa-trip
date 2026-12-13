@@ -200,6 +200,28 @@ hr{border:none;border-top:1px solid rgba(110,61,29,.25);margin:18px 0}
   .traffic-links,.traffic-day{break-inside:avoid}
 }
 .dose-note{display:block;margin:0 0 12px;font-weight:700}
+
+.budget-progress-dashboard{margin:20px 0 16px;scroll-margin-top:78px}
+.budget-progress-dashboard h3{margin:0 0 6px;color:var(--brown)}
+.budget-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.budget-progress-card{min-width:0;background:var(--card2);border:1px solid #e3d3b0;border-radius:12px;padding:14px;break-inside:avoid}
+.budget-progress-feature{grid-column:1/-1;background:#fff6df;border:1px solid var(--gold)}
+.budget-progress-card h4{margin:0 0 12px;font-size:17px;color:var(--brown);line-height:1.35}
+.budget-progress-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.budget-progress-side{min-width:0}
+.budget-progress-label{font-weight:800;font-size:13px;color:var(--muted);line-height:1.2}
+.budget-progress-percent{display:block;margin:6px 0;font-size:clamp(18px,3vw,23px);line-height:1.14;letter-spacing:-.35px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.budget-progress-side:first-child .budget-progress-percent{color:#9a4b14}
+.budget-progress-side:last-child .budget-progress-percent{color:#176b2b}
+.budget-progress-track{height:13px;border-radius:999px;background:#e6dfd1;overflow:hidden;box-shadow:inset 0 1px 2px #0001}
+.budget-progress-track span{display:block;height:100%;border-radius:999px;max-width:100%;transition:width .25s ease}
+.budget-progress-orange{background:#d97724}
+.budget-progress-green{background:#168a34}
+.budget-progress-caption{margin-top:7px;line-height:1.35;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.budget-progress-note{margin:12px 0 0;font-size:12px;color:var(--muted)}
+@media(max-width:720px){.budget-progress-grid{grid-template-columns:1fr}.budget-progress-card{padding:12px}.budget-progress-pair{gap:10px}}
+@media(prefers-reduced-motion:reduce){.budget-progress-track span{transition:none}}
+@media print{.budget-progress-track,.budget-progress-track span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -225,6 +247,7 @@ hr{border:none;border-top:1px solid rgba(110,61,29,.25);margin:18px 0}
 <a href="#return">Return North</a>
 <a href="#houstonreturn">Houston Return</a>
 <a href="#budget">Budget</a>
+<a href="#budget-progress">Budget progress</a>
 <a href="#driving">Daily Driving</a>
 </nav>
 
@@ -298,7 +321,7 @@ Confirmed at Holiday Inn Express Hotel &amp; Suites Houston North Intercontinent
 
 <section class="section" id="nicaragua" data-start="2026-12-04">
 <div class="title">Fri Dec 4 — Nicaragua</div>
-<p><b>Actual expenses:</b> Shuttle US$35 and dinner C$2,000. <a href="#actual-spending">See the spending log</a>.</p>
+<p><b>Actual expenses:</b> Shuttle US$35 and dinner NIO 2,000 (about US$54.61; included in the combined USD total). <a href="#actual-spending">See the spending log</a>.</p>
 </section>
 
 <section class="section" id="houston-outbound" data-start="2026-12-05" data-end="2026-12-06">
@@ -1161,7 +1184,47 @@ On Jan 18, clear immigration/customs, collect baggage, request the complimentary
 <section class="section" id="budget">
 <div class="title">Budget, Wild Card &amp; Final Planning Summary</div>
 <h3 id="actual-spending">Actual travel expenses — through Dec 13, 2026</h3>
-<div class="info"><b>Running expenses:</b> US$386.71 + R13,894.00 + C$2,000, excluding bookings, prepayments and confirmed cash/deposit movements.<br><b>Paid / prepaid bookings and fixed costs:</b> approximately US$9,357.10 (includes the Dec 7 Two Wild Olives payment).<br><b>Total logged trip spend:</b> approximately US$10,543.58 plus C$2,000, using the existing R17.3725/US$ planning conversion for the rand charges. Actual bank conversion may differ.<br><b>Separate confirmed cash/deposit movements:</b> US$1,512.02 (US$591.55 cash withdrawal + US$920.47 refundable deposits/holds). Not counted as incurred trip costs. Refunds/releases have not yet been verified.</div>
+<div class="info"><b>Running expenses:</b> approximately US$1,241.09 (US$386.71 + R13,894.00 converted to US$799.77 + NIO 2,000 dinner on Dec 4 converted to US$54.61), excluding bookings, prepayments and confirmed cash/deposit movements.<br><b>Paid / prepaid bookings and fixed costs:</b> approximately US$9,357.10 (includes the Dec 7 Two Wild Olives payment).<br><b>Total logged trip spend:</b> approximately <b id="combined-trip-usd">US$10,598.19</b> (all recorded currencies converted; dinner is included, not additional).<br><span class="small">Conversion: R17.3725/US$ planning rate for Wallet rand charges and NIO 36.6243/US$ <a href="https://bcn.gob.ni/node/10376" target="_blank" rel="noopener noreferrer">Banco Central de Nicaragua official 2026 rate</a>. Actual bank conversions may differ.</span><br><b>Separate confirmed cash/deposit movements:</b> US$1,512.02 (US$591.55 cash withdrawal + US$920.47 refundable deposits/holds). Not counted as incurred trip costs. Refunds/releases have not yet been verified.</div>
+<div id="budget-progress" class="budget-progress-dashboard">
+<h3>Holiday progress vs budget spent</h3>
+<p class="small">Orange = time elapsed; green = budget used. Both bars use a 0–100% scale. Green bar length uses the lower, more conservative budget; the percentage label shows the range against both budget endpoints. Holiday elapsed updates automatically in South African time. Spending reflects the recorded expenses in this itinerary.</p>
+<div class="budget-progress-grid"><article class="budget-progress-card budget-progress-feature" data-budget-row="overall" data-period="trip">
+<h4>Whole holiday</h4>
+<div class="budget-progress-pair">
+<div class="budget-progress-side"><div class="budget-progress-label">Holiday elapsed</div><strong class="budget-progress-percent" data-holiday-pct>20.7%</strong><div class="budget-progress-track" data-holiday-track role="progressbar" aria-label="Holiday elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20.7"><span class="budget-progress-orange" style="width:20.68%"></span></div><div class="budget-progress-caption" data-holiday-caption>Entire holiday · Day 10 of 47</div></div>
+<div class="budget-progress-side"><div class="budget-progress-label">Budget spent</div><strong class="budget-progress-percent" data-budget-pct>45.2–51.4%</strong><div class="budget-progress-track" data-budget-track role="progressbar" aria-label="Budget spent against lower allowance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="51.4"><span class="budget-progress-green" style="width:51.39%"></span></div><div class="budget-progress-caption" data-budget-caption>US$10,598.19 of $20,621.05–$23,424.82</div></div></div><p class="budget-progress-note">Includes prepaid international flights, insurance and bookings. Fixed payments do not follow a daily spending pace.</p></article>
+<article class="budget-progress-card " data-budget-row="Diesel" data-period="sa">
+<h4>Diesel</h4>
+<div class="budget-progress-pair">
+<div class="budget-progress-side"><div class="budget-progress-label">Holiday elapsed</div><strong class="budget-progress-percent" data-holiday-pct>16.0%</strong><div class="budget-progress-track" data-holiday-track role="progressbar" aria-label="Holiday elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="16.0"><span class="budget-progress-orange" style="width:16.00%"></span></div><div class="budget-progress-caption" data-holiday-caption>South Africa · Day 7 of 42</div></div>
+<div class="budget-progress-side"><div class="budget-progress-label">Budget spent</div><strong class="budget-progress-percent" data-budget-pct>9.2–10.2%</strong><div class="budget-progress-track" data-budget-track role="progressbar" aria-label="Budget spent against lower allowance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10.2"><span class="budget-progress-green" style="width:10.25%"></span></div><div class="budget-progress-caption" data-budget-caption>US$188.07 of $1,835.08–$2,038.85</div></div></div><p class="budget-progress-note">Use trip kilometres as the better fuel benchmark when odometer readings are available.</p></article>
+<article class="budget-progress-card " data-budget-row="Food and drinks" data-period="sa">
+<h4>Food &amp; drinks</h4>
+<div class="budget-progress-pair">
+<div class="budget-progress-side"><div class="budget-progress-label">Holiday elapsed</div><strong class="budget-progress-percent" data-holiday-pct>16.0%</strong><div class="budget-progress-track" data-holiday-track role="progressbar" aria-label="Holiday elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="16.0"><span class="budget-progress-orange" style="width:16.00%"></span></div><div class="budget-progress-caption" data-holiday-caption>South Africa · Day 7 of 42</div></div>
+<div class="budget-progress-side"><div class="budget-progress-label">Budget spent</div><strong class="budget-progress-percent" data-budget-pct>8.4–11.7%</strong><div class="budget-progress-track" data-budget-track role="progressbar" aria-label="Budget spent against lower allowance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="11.7"><span class="budget-progress-green" style="width:11.71%"></span></div><div class="budget-progress-caption" data-budget-caption>US$292.73 of $2,500.00–$3,500.00</div></div></div><p class="budget-progress-note">Includes groceries, meals, drinks and coffees.</p></article>
+<article class="budget-progress-card " data-budget-row="Shopping, gifts and personal spending" data-period="sa">
+<h4>Shopping, gifts &amp; personal</h4>
+<div class="budget-progress-pair">
+<div class="budget-progress-side"><div class="budget-progress-label">Holiday elapsed</div><strong class="budget-progress-percent" data-holiday-pct>16.0%</strong><div class="budget-progress-track" data-holiday-track role="progressbar" aria-label="Holiday elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="16.0"><span class="budget-progress-orange" style="width:16.00%"></span></div><div class="budget-progress-caption" data-holiday-caption>South Africa · Day 7 of 42</div></div>
+<div class="budget-progress-side"><div class="budget-progress-label">Budget spent</div><strong class="budget-progress-percent" data-budget-pct>8.8–17.6%</strong><div class="budget-progress-track" data-budget-track role="progressbar" aria-label="Budget spent against lower allowance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17.6"><span class="budget-progress-green" style="width:17.59%"></span></div><div class="budget-progress-caption" data-budget-caption>US$175.88 of $1,000.00–$2,000.00</div></div></div><p class="budget-progress-note">Includes gifts, map book, pharmacy and travel supplies.</p></article>
+<article class="budget-progress-card " data-budget-row="Other activities and entry fees" data-period="sa">
+<h4>Activities &amp; entry fees</h4>
+<div class="budget-progress-pair">
+<div class="budget-progress-side"><div class="budget-progress-label">Holiday elapsed</div><strong class="budget-progress-percent" data-holiday-pct>16.0%</strong><div class="budget-progress-track" data-holiday-track role="progressbar" aria-label="Holiday elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="16.0"><span class="budget-progress-orange" style="width:16.00%"></span></div><div class="budget-progress-caption" data-holiday-caption>South Africa · Day 7 of 42</div></div>
+<div class="budget-progress-side"><div class="budget-progress-label">Budget spent</div><strong class="budget-progress-percent" data-budget-pct>15.0–33.8%</strong><div class="budget-progress-track" data-budget-track role="progressbar" aria-label="Budget spent against lower allowance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33.8"><span class="budget-progress-green" style="width:33.83%"></span></div><div class="budget-progress-caption" data-budget-caption>US$135.33 of $400.00–$900.00</div></div></div><p class="budget-progress-note">Sightseeing days are uneven; large prepaid or Wild Card inclusions are tracked separately.</p></article>
+<article class="budget-progress-card " data-budget-row="New York and Newark day" data-period="ny">
+<h4>New York &amp; Newark</h4>
+<div class="budget-progress-pair">
+<div class="budget-progress-side"><div class="budget-progress-label">Holiday elapsed</div><strong class="budget-progress-percent" data-holiday-pct>100.0%</strong><div class="budget-progress-track" data-holiday-track role="progressbar" aria-label="Holiday elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100.0"><span class="budget-progress-orange" style="width:100.00%"></span></div><div class="budget-progress-caption" data-holiday-caption>New York stopover · Complete</div></div>
+<div class="budget-progress-side"><div class="budget-progress-label">Budget spent</div><strong class="budget-progress-percent" data-budget-pct>47.5–58.1%</strong><div class="budget-progress-track" data-budget-track role="progressbar" aria-label="Budget spent against lower allowance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58.1"><span class="budget-progress-green" style="width:58.10%"></span></div><div class="budget-progress-caption" data-budget-caption>US$261.44 of $450.00–$550.00</div></div></div><p class="budget-progress-note">This completed stopover finished below its allowance.</p></article>
+<article class="budget-progress-card " data-budget-row="Booked costs and fixed allowances" data-period="trip">
+<h4>Booked costs &amp; fixed allowances</h4>
+<div class="budget-progress-pair">
+<div class="budget-progress-side"><div class="budget-progress-label">Holiday elapsed</div><strong class="budget-progress-percent" data-holiday-pct>20.7%</strong><div class="budget-progress-track" data-holiday-track role="progressbar" aria-label="Holiday elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20.7"><span class="budget-progress-orange" style="width:20.68%"></span></div><div class="budget-progress-caption" data-holiday-caption>Entire holiday · Day 10 of 47</div></div>
+<div class="budget-progress-side"><div class="budget-progress-label">Budget spent</div><strong class="budget-progress-percent" data-budget-pct>4.1%</strong><div class="budget-progress-track" data-budget-track role="progressbar" aria-label="Budget spent against lower allowance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4.1"><span class="budget-progress-green" style="width:4.08%"></span></div><div class="budget-progress-caption" data-budget-caption>US$216.26 of $5,295.12</div></div></div><p class="budget-progress-note">Matched payment against the Nov 29 open-cost allowance only; other booking balances are not yet bank-reconciled.</p></article></div>
+<p class="small">The periods differ: entire trip (Dec 4–Jan 19 inclusive), South Africa for road-trip categories (Dec 7–Jan 17 inclusive), and the completed Dec 6 New York stopover. Pace is a comparison, not a requirement that expenses accrue evenly. See the dual-currency allowance table below for rand and dollar amounts. Refundable deposits and ATM cash withdrawals are excluded from actual expenditure; cash purchases and other unreported charges may still be missing.</p>
+</div>
 <div class="tablewrap"><table class="budget-table" aria-label="Daily road-trip spending">
 <thead><tr><th scope="col">Day</th><th scope="col">Wallet · ZAR</th><th scope="col">LAFISE · USD</th></tr></thead>
 <tbody>
@@ -1179,7 +1242,7 @@ On Jan 18, clear immigration/customs, collect baggage, request the complimentary
 <thead><tr><th scope="col">Expense</th><th scope="col">Date</th><th scope="col">Amount paid</th></tr></thead>
 <tbody>
 <tr><th scope="row">Shuttle (reported)</th><td>Dec 4</td><td>US$35.00</td></tr>
-<tr><th scope="row">Dinner (reported)</th><td>Dec 4</td><td>C$2,000</td></tr>
+<tr><th scope="row">Dinner in Nicaragua (reported)</th><td>Dec 4</td><td>NIO 2,000<br><span class="small">≈ US$54.61</span></td></tr>
 <tr><th scope="row">NJ Transit return tickets (reported; paid on a second card)</th><td>Dec 6</td><td>US$115.00</td></tr>
 <tr><th scope="row">Subway travel (reported total; nine US$3 Wallet fares visible)</th><td>Dec 6</td><td>US$36.00</td></tr>
 <tr><th scope="row">Joe’s Pizza</th><td>Dec 6</td><td>US$34.27</td></tr>
@@ -1215,7 +1278,7 @@ On Jan 18, clear immigration/customs, collect baggage, request the complimentary
 <tr><th scope="row">Kruger National Park <span class="small">(Diesel fill 2 — confirmed)</span></th><td>Dec 13</td><td>R1,617.05</td></tr>
 <tr><th scope="row">Satara <span class="small">(Groceries; confirmed)</span></th><td>Dec 13</td><td>R221.00</td></tr>
 </tbody>
-<tfoot><tr><th scope="row" colspan="2">Running expenses total</th><td><b>US$386.71 + R13,894.00 + C$2,000</b></td></tr></tfoot>
+<tfoot><tr><th scope="row" colspan="2">Running expenses total (all currencies converted)</th><td><b>≈ US$1,241.09</b><br><span class="small">US$386.71 + R13,894.00 + NIO 2,000</span></td></tr></tfoot>
 </table></div>
 </details>
 <p><b>New York / Newark:</b> US$261.44 against the original US$450–US$550 allowance, leaving US$188.56–US$288.56. The NJ Transit return tickets were corrected to US$115 (US$25 below the original US$140 ticket allowance). The prior US$36 subway total is retained pending confirmation of the remaining US$9 not visible in Wallet. Joe’s Pizza replaces the earlier rounded US$36 with the visible US$34.27; Newark noodles were already recorded.</p>
@@ -1231,7 +1294,7 @@ On Jan 18, clear immigration/customs, collect baggage, request the complimentary
 <p class="small">Wallet and LAFISE history reconciled on Dec 13. Overlapping screenshots counted once; separate same-merchant charges retained. No card details or raw transaction exports retained in the itinerary. Merchant names alone do not establish exact purchased items; Graskop Gorge charges total R3,260.00 (R2,015.00 presumed attraction tickets, R1,050.00 lunch and R195.00 coffees based on the reported three-part split; no additional R3,000+ charge is visible). Four remaining Kruger/Satara/YOCO charges were confirmed and classified on Dec 13: a gift, a park map book and two grocery purchases. Transactions not shown or previously reported are not assumed to be unpaid.</p>
 <div class="info">
 <b>29 November 2026 forecast</b> · US$1 = R17.3725, the <a href="https://www.investing.com/currencies/usd-zar-historical-data">Friday 27 November close</a>.<br>
-<b>Estimated total trip cost:</b> $20,621.05–$23,424.82 USD.<br>
+<b>Estimated total trip cost:</b> <span id="trip-forecast-range">$20,621.05–$23,424.82</span> USD.<br>
 <b>Estimated exchange-rate savings on open rand costs and diesel:</b> about US$202–US$211 before any additional provider or card charges.
 </div>
 <p><b>Correction to the original forecast.</b> Several dollar estimates in the first itinerary used an unsupported R18.50 per US dollar. This comparison uses verified booking or confirmation dates for the rand balances and the fuel-budget revision date for diesel.</p>
@@ -1293,7 +1356,7 @@ On Jan 18, clear immigration/customs, collect baggage, request the complimentary
 <tr><th scope="row">Booked costs and fixed allowances</th><td>US$5,295.12<br><span class="small">R91,989.47</span></td><td>US$216.26<br><span class="small">R3,756.98</span></td><td>US$5,078.86<br><span class="small">R88,232.50</span></td></tr>
 <tr><th scope="row">Total (known allocations only)</th><td>US$11,480.20–14,283.97<br><span class="small">R199,439.77–248,148.27</span></td><td>US$1,269.71<br><span class="small">R22,057.97</span></td><td>US$10,210.49–13,014.26<br><span class="small">R177,381.80–226,090.30</span></td></tr>
 </tbody></table></div>
-<p class="small">The Nov 29 original projected spend to come was US$11,480.20–US$14,283.97 (row sums; the historical headline rounded each endpoint one cent higher). All four previously unclear merchant charges, totalling R1,461.00 (about US$84.10), are now matched to groceries, gifts and travel supplies. The Graskop activity/meal split is inferred from three visible transactions and the reported purchase types; no additional attraction payment has been assumed. Remaining known allowances total about US$10,210.49–US$13,014.26 (R177,381.80–R226,090.30). The R479.75 Skukuza tent surcharge was planned locally at R500 but was not separately itemised in the original budget table; it is recorded as accommodation outside these allowance deductions. The US$35 shuttle, C$2,000 dinner, road tolls (R210), US$14.78 ATM fee and US$43.55 Home Affairs expenditure are logged separately; the original forecast did not separately price these. The original total-trip forecast above is retained for comparison, not represented as a new final estimate. Totals use unrounded conversions.</p>
+<p class="small">The Nov 29 original projected spend to come was US$11,480.20–US$14,283.97 (row sums; the historical headline rounded each endpoint one cent higher). All four previously unclear merchant charges, totalling R1,461.00 (about US$84.10), are now matched to groceries, gifts and travel supplies. The Graskop activity/meal split is inferred from three visible transactions and the reported purchase types; no additional attraction payment has been assumed. Remaining known allowances total about US$10,210.49–US$13,014.26 (R177,381.80–R226,090.30). The R479.75 Skukuza tent surcharge was planned locally at R500 but was not separately itemised in the original budget table; it is recorded as accommodation outside these allowance deductions. The US$35 shuttle, NIO 2,000 dinner (about US$54.61, included in the running USD total), road tolls (R210), US$14.78 ATM fee and US$43.55 Home Affairs expenditure are logged separately; the original forecast did not separately price these. The original total-trip forecast above is retained for comparison, not represented as a new final estimate. Totals use unrounded conversions.</p>
 <p class="small">Original diesel budget assumed R31.88/L and a loaded Fortuner at about 9 km/L over 9,000–10,000 km. Planning rate R17.3725/US$ is used for Wallet rand costs and allowance comparison only; LAFISE dollar charges use the actual USD debits. Paired amounts in the allowance table are planning currency equivalents, not a second expense. Fuel allowance row uses exact original rand totals; original overall baseline uses historical rounded USD amounts. Refundable guarantees and rental excess are outside trip spend.</p>
 <details>
 <summary><b>Paid or prepaid costs · approximately $9,357.10 USD</b></summary>
@@ -1466,11 +1529,64 @@ Save PDFs + screenshots on phone and have passports available when entering park
   todayBadge.className = 'badge green today';
   todayBadge.textContent = 'Today';
 
+
+  // Derive green bars from the current expense ledger; orange bars follow elapsed trip time.
+  const budgetPeriods = {
+    trip: {start:'2026-12-04T00:00:00+02:00',end:'2027-01-20T00:00:00+02:00',label:'Entire holiday'},
+    sa: {start:'2026-12-07T00:00:00+02:00',end:'2027-01-18T00:00:00+02:00',label:'South Africa'},
+    ny: {start:'2026-12-06T00:00:00+02:00',end:'2026-12-07T00:00:00+02:00',label:'New York stopover'}
+  };
+  const usdFormat = new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function parseUSD(text) {
+    return (String(text).match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(value=>Number(value.replace(/,/g,'')));
+  }
+  function setProgressBar(track,value) {
+    const clipped=Math.max(0,Math.min(100,value));
+    track.querySelector('span').style.width=clipped+'%';
+    track.setAttribute('aria-valuenow',clipped.toFixed(1));
+  }
+  function updateBudgetProgress() {
+    const cards=document.querySelectorAll('.budget-progress-card');
+    if (!cards.length) return;
+    const tbl=document.querySelector('table[aria-label="Remaining trip budget allowances in USD and equivalent rand"]');
+    const rows=tbl?[...tbl.querySelectorAll('tbody tr')]:[];
+    const now=Date.now();
+    for (const card of cards) {
+      const period=budgetPeriods[card.dataset.period];
+      const start=Date.parse(period.start),end=Date.parse(period.end);
+      const elapsed=(now-start)/(end-start);
+      const pct=Math.max(0,Math.min(100,elapsed*100));
+      const days=Math.round((end-start)/86400000);
+      const day=Math.max(1,Math.min(days,Math.floor((now-start)/86400000)+1));
+      card.querySelector('[data-holiday-pct]').textContent=pct.toFixed(1)+'%';
+      card.querySelector('[data-holiday-caption]').textContent=period.label+' · '+(pct>=100?'Complete':pct<=0?'Not started':'Day '+day+' of '+days);
+      setProgressBar(card.querySelector('[data-holiday-track]'),pct);
+      let limits,amount;
+      if (card.dataset.budgetRow==='overall') {
+        limits=parseUSD(document.getElementById('trip-forecast-range')?.textContent);
+        amount=parseUSD(document.getElementById('combined-trip-usd')?.textContent)[0];
+      } else {
+        const row=rows.find(r=>r.querySelector('th')?.textContent.trim()===card.dataset.budgetRow);
+        if (!row) continue;
+        const [budget,spent]=row.querySelectorAll('td');
+        limits=parseUSD(budget?.firstChild?.textContent);
+        amount=parseUSD(spent?.firstChild?.textContent)[0];
+      }
+      if (!Number.isFinite(amount)||!limits?.length||limits[0]<=0) continue;
+      const low=limits[0],high=limits[1]||low;
+      const lowPct=amount/high*100,highPct=amount/low*100;
+      card.querySelector('[data-budget-pct]').textContent=Math.abs(lowPct-highPct)<.05?highPct.toFixed(1)+'%':lowPct.toFixed(1)+'–'+highPct.toFixed(1)+'%';
+      card.querySelector('[data-budget-caption]').textContent='US$'+usdFormat.format(amount)+' of $'+usdFormat.format(low)+(high===low?'':'–$'+usdFormat.format(high));
+      setProgressBar(card.querySelector('[data-budget-track]'),highPct);
+    }
+  }
+
   let shownDate;
   let currentStop;
   let currentDayPlan;
 
   function updateTripDate() {
+    updateBudgetProgress();
     const parts = Object.fromEntries(tripDate.formatToParts(new Date()).map(({type, value}) => [type, value]));
     const date = `${parts.year}-${parts.month}-${parts.day}`;
     if (date === shownDate) return false;
@@ -1520,6 +1636,7 @@ Save PDFs + screenshots on phone and have passports available when entering park
   });
 
   updateTripDate();
+  setInterval(updateBudgetProgress,60000);
   requestAnimationFrame(() => {
     const navigation = performance.getEntriesByType('navigation')[0];
     if (!location.hash && navigation?.type !== 'back_forward') jumpToToday();
