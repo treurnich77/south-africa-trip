@@ -1,5 +1,5 @@
-const CACHE = "south-africa-trip-v30";
-const CORE = ["./", "./index.html", "./itinerary-source.html", "./itinerary-source.html?v=20261213-wallet-expenses-v1", "./site.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
+const CACHE = "south-africa-trip-v31";
+const CORE = ["./", "./index.html", "./itinerary-source.html", "./itinerary-source.html?v=20261213-lafise-expenses-v1", "./site.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
