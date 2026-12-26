@@ -100,6 +100,20 @@ body{
   border-radius:12px;
   background:var(--card2);
 }
+.trip-links{margin:0 0 14px;overflow-wrap:anywhere}
+.trip-map,.trip-breakfast,.trip-pin,.trip-places summary{
+  display:block;padding:12px;margin:7px 0;border-radius:10px;font-weight:800;line-height:1.4;
+}
+.trip-map{background:#244b67;color:#fff;text-decoration:none}
+.trip-map:hover,.trip-map:focus-visible{text-decoration:underline}
+.trip-note{margin:9px 0;font-size:15px;color:var(--ink)}
+.trip-breakfast{border-left:5px solid var(--gold);background:var(--card2);color:var(--brown);text-decoration:none}
+.trip-breakfast b{color:var(--blue)}
+.trip-places summary,.trip-pin{color:var(--blue);background:#efe1bf;cursor:pointer}
+.trip-places summary{display:list-item}
+.trip-places .trip-pin{background:var(--card2)}
+.trip-links a:focus-visible,.trip-places summary:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+@media print{.trip-map{background:none;color:var(--ink);border:1px solid var(--blue)}}
 .skukuza-map{
   display:inline-block;
   max-width:100%;
@@ -258,7 +272,10 @@ hr{border:none;border-top:1px solid rgba(110,61,29,.25);margin:18px 0}
 <a href="#kruger">Kruger</a>
 <a href="#drakensberg">Drakensberg</a>
 <a href="#empangeni">Empangeni</a>
-<a href="#gardenroute">Garden Route</a>
+<a href="#beacon-bay">Mthatha bypass</a>
+<a href="#kenton-on-sea">Kenton-on-Sea</a>
+<a href="#gardenroute">Storms River</a>
+<a href="#knysna">Knysna</a>
 <a href="#capetown">Cape Town</a>
 <a href="#return">Return North</a>
 <a href="#houstonreturn">Houston Return</a>
@@ -271,6 +288,11 @@ hr{border:none;border-top:1px solid rgba(110,61,29,.25);margin:18px 0}
 
 <section class="section" id="flights">
 <div class="title">International Flights (CONFIRMED)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/search/?api=1&amp;query=O.R.%20Tambo%20International%20Airport%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Google Maps · O.R. Tambo International Airport</a>
+  <a class="trip-map" href="https://www.google.com/maps/search/?api=1&amp;query=Frankfurt%20Airport%20Germany" target="_blank" rel="noopener noreferrer">Google Maps · Frankfurt Airport</a>
+  <a class="trip-map" href="https://www.google.com/maps/search/?api=1&amp;query=George%20Bush%20Intercontinental%20Airport%20Houston" target="_blank" rel="noopener noreferrer">Google Maps · Houston airport</a>
+</div>
 <div class="badges"><span class="badge green">CONFIRMED</span><span class="badge blue">4 PASSENGERS</span></div>
 <span class="big">Airline:</span> United Airlines / Lufthansa<br>
 <span class="big">Confirmation:</span> D9DNWG<br>
@@ -337,11 +359,17 @@ Confirmed at Holiday Inn Express Hotel &amp; Suites Houston North Intercontinent
 
 <section class="section" id="nicaragua" data-start="2026-12-04">
 <div class="title">Fri Dec 4 — Nicaragua</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/search/?api=1&amp;query=Augusto%20C%20Sandino%20International%20Airport%20Managua" target="_blank" rel="noopener noreferrer">Google Maps · Augusto C Sandino International Airport Managua</a>
+</div>
 <p><b>Actual expenses:</b> Shuttle US$35 and dinner NIO 2,000 (about US$54.61; included in the combined USD total). <a href="#actual-spending">See the spending log</a>.</p>
 </section>
 
 <section class="section" id="houston-outbound" data-start="2026-12-05" data-end="2026-12-06">
 <div class="title">Sat Dec 5–Sun Dec 6 — Houston Airport Marriott (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=George%20Bush%20Intercontinental%20Airport%2C%20Houston%2C%20Texas%2C%20USA&amp;destination=Houston%20Airport%20Marriott%20at%20George%20Bush%20Intercontinental%2C%20Houston%2C%20Texas%2C%20USA&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Google Maps · Houston airport → Airport Marriott on foot</a>
+</div>
 <p><a href="#us-esim">Nomad US mobile data setup</a></p>
 <span class="big">Accommodation:</span> Houston Airport Marriott at George Bush Intercontinental<br>
 <span class="big">Address:</span> 18700 John F Kennedy Boulevard, Houston, Texas 77032, United States<br>
@@ -355,6 +383,9 @@ Confirmed at Holiday Inn Express Hotel &amp; Suites Houston North Intercontinent
 
 <section class="section" id="newyork" data-start="2026-12-06">
 <div class="title">Sun Dec 6 — New York / Manhattan Stopover</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Newark%20Liberty%20International%20Airport%2C%20New%20Jersey%2C%20USA&amp;destination=New%20York%20Penn%20Station%2C%20Manhattan%2C%20USA&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">Google Maps · Newark → Manhattan by train</a>
+</div>
 <div class="badges"><span class="badge blue">10 HR 20 MIN FLIGHT GAP</span><span class="badge">ABOUT 5–6 USABLE CITY HOURS</span><span class="badge green">NJ TRANSIT — SIMPLEST OPTION</span></div>
 <span class="big">Arrival:</span> Newark (EWR) at 10:30 from Houston<br>
 <span class="big">Onward Flight:</span> Newark (EWR) → Johannesburg at 20:50<br>
@@ -410,6 +441,9 @@ Confirmed at Holiday Inn Express Hotel &amp; Suites Houston North Intercontinent
 
 <section class="section" id="johannesburg-arrival" data-start="2026-12-07">
 <div class="title">Mon Dec 7 — Johannesburg Airport Hotel (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=O.R.%20Tambo%20International%20Airport%2C%20South%20Africa&amp;destination=19%20Halifax%20Street%2C%20Rhodesfield%2C%20Kempton%20Park%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · O.R. Tambo → Airport Inn, Kempton Park</a>
+</div>
 <div class="info"><b>Recorded Dec 7 arrival spending:</b> US$30.53 airport shopping (likely Big Five Duty Free); the Airbnb payment is included under prepaid costs. BLUU's US$870.47 debit is a confirmed refundable rental hold, excluded from trip cost. <a href="#actual-spending">View expense log</a>.</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -440,6 +474,9 @@ Confirmed plan: <b>100 GB of 4G data for 45 days</b> in South Africa. Orange lis
 
 <section class="section" id="car">
 <div class="title">Mon Dec 7 — Fortuner Pickup at Johannesburg Airport (CONFIRMED)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/search/?api=1&amp;query=O.R.%20Tambo%20International%20Airport%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Google Maps · O.R. Tambo · airport</a>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Dec 7</span> <a href="https://www.i-traffic.co.za/map" target="_blank" rel="noopener noreferrer">SANRAL traffic map</a> <a href="https://x.com/LiveTrafficNPC" target="_blank" rel="noopener noreferrer">Live Traffic NPC on X</a></div>
@@ -465,6 +502,17 @@ Confirmed plan: <b>100 GB of 4G data for 45 days</b> in South Africa. Orange lis
 
 <section class="section" id="sabie" data-start="2026-12-08" data-end="2026-12-10">
 <div class="title">Tue Dec 8–Fri Dec 11 — Sabie / Panorama Route (3 Nights)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=19%20Halifax%20Street%2C%20Rhodesfield%2C%20Kempton%20Park%2C%20South%20Africa&amp;destination=Wild%20Forest%20Inn%2C%20R532%2C%20Sabie%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Kempton Park → Wild Forest Inn, Sabie</a>
+  <details class="trip-places"><summary>Other places on Google Maps</summary>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Bourke%E2%80%99s%20Luck%20Potholes%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Bourke’s Luck Potholes</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Three%20Rondavels%20Viewpoint%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Three Rondavels Viewpoint</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=God%E2%80%99s%20Window%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">God’s Window</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Lisbon%20Falls%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Lisbon Falls</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Berlin%20Falls%20Mpumalanga%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Berlin Falls Mpumalanga</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Graskop%20Gorge%20Lift%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Graskop Gorge Lift</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Moholoholo%20Wildlife%20Rehabilitation%20Centre%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Moholoholo Wildlife Rehabilitation Centre</a></details>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Dec 8</span> <a href="https://whatsapp.com/channel/0029VaeDDXP7YSdCacuH3n1V" target="_blank" rel="noopener noreferrer">TRAC N4 WhatsApp</a> <a href="https://padvark.co.za/traffic/mpumalanga" target="_blank" rel="noopener noreferrer">Mpumalanga traffic</a></div>
@@ -545,6 +593,9 @@ Mac Mac Falls is a separate stop (R223<span class="usd-equiv"> (≈ US$12.84)</s
 
 <section class="section" id="kruger" data-start="2026-12-11">
 <div class="title">Fri Dec 11 — Kruger National Park — Skukuza (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=-24.92983%2C30.81008&amp;destination=Skukuza%20Rest%20Camp%2C%20Kruger%20National%20Park%2C%20South%20Africa&amp;travelmode=driving&amp;waypoints=-25.0251%2C31.2419" target="_blank" rel="noopener noreferrer">Google Maps · Wild Forest Inn → Skukuza via Phabeni Gate</a>
+</div>
 <div class="day-plan" id="kruger-dec-11" data-date="2026-12-11">
 <span class="dayhead">Fri Dec 11 — First light at Phabeni Gate and a Skukuza game drive</span>
 <div class="info"><b>Recorded Wallet expenses Dec 11:</b> R1,136.75<span class="usd-equiv"> (≈ US$65.43)</span>. <a href="#actual-spending">View expense log</a>.</div>
@@ -578,6 +629,9 @@ Mac Mac Falls is a separate stop (R223<span class="usd-equiv"> (≈ US$12.84)</s
 
 <section class="section" id="satara" data-start="2026-12-12" data-end="2026-12-14">
 <div class="title">Sat Dec 12–Mon Dec 14 — Kruger National Park — Satara (2 Nights)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Skukuza%20Rest%20Camp%2C%20Kruger%20National%20Park%2C%20South%20Africa&amp;destination=-24.3942%2C31.7778&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Skukuza → Satara Rest Camp</a>
+</div>
 <div class="day-plan" id="satara-dec-13" data-date="2026-12-13">
 <span class="dayhead">Sun Dec 13 — 04:30 Satara morning game drive</span>
 <div class="info"><b>Recorded Wallet expenses Dec 13:</b> R1,838.05<span class="usd-equiv"> (≈ US$105.80)</span>. <a href="#actual-spending">View expense log</a>.</div>
@@ -624,6 +678,10 @@ Approx 20:00 departure<br>
 
 <section class="section" id="orpen" data-start="2026-12-14">
 <div class="title">Mon Dec 14 — Kruger National Park — Orpen (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=-24.3942%2C31.7778&amp;destination=-24.4755%2C31.3904&amp;waypoints=-24.39275%2C31.84639%7C-24.36763%2C31.92574%7C-24.25135%2C31.83779%7C-24.29984%2C31.79029%7C-24.33097%2C31.763288%7C-24.27621%2C31.73745%7C-24.2605%2C31.6454%7C-24.32406%2C31.57721%7C-24.40686%2C31.57248" target="_blank" rel="noopener noreferrer">Google Maps · Satara → Orpen · Monday predator route (131 km)</a>
+  <a class="trip-pin" href="#orpen-dec-14">Open the split routes and safari plan</a>
+</div>
 <div class="day-plan" id="orpen-dec-14" data-date="2026-12-14">
 <span class="dayhead">Mon Dec 14 — Second S100 dawn safari and predator-focused transfer to Orpen</span>
 <p><b>Planned route: ~131 km.</b> Google Maps verified 3 hr 26 min without stops; the more conservative mapped drive estimate is 4 hr 17 min. Allow the full morning and early afternoon for wildlife, breakfast and photographs.</p>
@@ -661,6 +719,9 @@ Good exit point toward Drakensberg<br><br>
 
 <section class="section" id="ermelo" data-start="2026-12-15">
 <div class="title">Tue Dec 15 — Ermelo Stopover (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Hazyview%20Mall%2C%20Hazyview%2C%20Mpumalanga%2C%20South%20Africa&amp;destination=44%20on%20Ennis%20Guest%20Lodge%2C%2044%20Ennis%20Street%2C%20Ermelo%2C%20South%20Africa&amp;waypoints=Badplaas%2C%20South%20Africa%7CCarolina%2C%20South%20Africa%7CBreyten%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Google Maps · Hazyview Mall → Ermelo via R40, R38 and R36 (no fuel stop)</a>
+</div>
 <div class="day-plan" id="ermelo-dec-15" data-date="2026-12-15">
 <span class="dayhead">Tue Dec 15 — Hazyview Mall → Mbombela (Nelspruit) → Ermelo</span>
 <div class="info"><b>Trip progress · 15 Dec:</b> Orpen Gate → Hazyview Mall completed (about 104 km mapped, not an odometer reading). <b>Current starting point: Hazyview Mall.</b> No need to return to Orpen Gate or Bushbuckridge.</div>
@@ -691,6 +752,9 @@ Good exit point toward Drakensberg<br><br>
 
 <section class="section" id="spion-kop" data-start="2026-12-16" data-end="2026-12-17">
 <div class="title">Wed Dec 16–Thu Dec 17 — Spion Kop Lodge (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=44%20On%20Ennis%20Guest%20Lodge%2C%20Ermelo%2C%20South%20Africa&amp;destination=Spion%20Kop%20Lodge%2C%20Winterton%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Ermelo → Spion Kop Lodge</a>
+</div>
 <div class="info"><b>Dec 16 at 8:00 p.m. SAST</b> — Malateq with dinner.</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -716,6 +780,9 @@ Roads To Use: N11
 
 <section class="section" id="drakensberg" data-start="2026-12-17" data-end="2026-12-21">
 <div class="title">Thu Dec 17–Mon Dec 21 — Drakensberg (4 Nights)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Spion%20Kop%20Lodge%2C%20Winterton%2C%20South%20Africa&amp;destination=Gooderson%20Drakensberg%20Gardens%20Golf%20and%20Spa%20Resort%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Spion Kop → Drakensberg Gardens</a>
+</div>
 <div class="info"><b>Dec 17–20 at 8:00 p.m. SAST</b> — Malateq with dinner.</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
@@ -755,6 +822,14 @@ Phone: +27 73 696 6782<br>
 
 <section class="section" id="empangeni" data-start="2026-12-21" data-end="2026-12-26">
 <div class="title">Mon Dec 21–Sat Dec 26 — Empangeni / Hluhluwe / St Lucia / Richards Bay (5 Nights)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gooderson%20Drakensberg%20Gardens%20Golf%20and%20Spa%20Resort%2C%20South%20Africa&amp;destination=Empangeni%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Drakensberg Gardens → Empangeni (town only)</a>
+  <details class="trip-places"><summary>Other places on Google Maps</summary>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Nyalazi%20Gate%20iMfolozi%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Nyalazi Gate · iMfolozi</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=St%20Lucia%20KwaZulu-Natal%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">St Lucia KwaZulu-Natal</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Cape%20Vidal%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Cape Vidal</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Richards%20Bay%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Richards Bay</a></details>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Dec 21–23</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/kwazulu-natal" target="_blank" rel="noopener noreferrer">KwaZulu-Natal traffic</a></div>
@@ -790,6 +865,10 @@ Distance: ~2 km from accommodation
 
 <section class="section" id="kokstad" data-start="2026-12-26" data-end="2026-12-27">
 <div class="title">Sat Dec 26–Sun Dec 27 — Kokstad (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=ANEW%20Resort%20Ingeli%20Forest%20Kokstad%2C%20South%20Africa&amp;destination=-32.96823883%2C27.95579147&amp;travelmode=driving&amp;waypoints=-31.561256%2C28.789891%7C-31.553686%2C28.770879%7C-31.576140%2C28.762940%7C-31.584473%2C28.729724%7C-31.61344%2C28.73333&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer">Google Maps · 27 Dec · Ingeli → East London via Mthatha truck bypass</a>
+  <a class="trip-pin" href="#beacon-bay">Bypass instructions, backup links and breakfast stop</a>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Dec 26</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/kwazulu-natal" target="_blank" rel="noopener noreferrer">KwaZulu-Natal traffic</a></div>
@@ -815,6 +894,16 @@ Note: This route has tolls
 
 <section class="section" id="beacon-bay" data-start="2026-12-27" data-end="2026-12-28">
 <div class="title">Sun Dec 27–Mon Dec 28 — Beacon Bay / East London (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=ANEW%20Resort%20Ingeli%20Forest%20Kokstad%2C%20South%20Africa&amp;destination=-32.96823883%2C27.95579147&amp;travelmode=driving&amp;waypoints=-31.561256%2C28.789891%7C-31.553686%2C28.770879%7C-31.576140%2C28.762940%7C-31.584473%2C28.729724%7C-31.61344%2C28.73333&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer">Google Maps · Mthatha truck bypass · all 5 points</a>
+  <div class="trip-note"><b>6:00 a.m. from Ingeli Forest</b> → MaeStorm Gardens, Bonza Bay. Aim for 2:00 p.m. with breaks. Check-in starts at 2:00 p.m.</div>
+  <div class="trip-note"><b>Check all five stops before leaving.</b> From the N2 at Northcrest, turn right onto Nqadu Street → left onto Trucks Bypass Durban–N2 Road → Thornhill Road → right onto the R61 → left onto Ian Woods Road. Rejoin the N2 at Shell Ultra City toward East London. Check that the route avoids central Mthatha. Follow signs and any diversions.</div>
+  <details class="trip-places"><summary>Missing stops? Use the two-part backup</summary>
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=-31.584473%2C28.729724&amp;travelmode=driving&amp;origin=ANEW%20Resort%20Ingeli%20Forest%20Kokstad%2C%20South%20Africa&amp;waypoints=-31.561256%2C28.789891%7C-31.553686%2C28.770879%7C-31.576140%2C28.762940" target="_blank" rel="noopener noreferrer">1 · Ingeli Forest to bypass point 4 via points 1–3</a>
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=-32.96823883%2C27.95579147&amp;travelmode=driving&amp;origin=-31.584473%2C28.729724&amp;waypoints=-31.61344%2C28.73333" target="_blank" rel="noopener noreferrer">2 · Point 4 to MaeStorm Gardens via point 5</a>
+  <div class="trip-note">Preview both parts first. Have a passenger switch links at point 4 or pull over safely.</div></details>
+  <a class="trip-breakfast" href="https://www.google.com/maps/search/?api=1&amp;query=Wimpy+Mbhashe+Mall+Dutywa" target="_blank" rel="noopener noreferrer"><b>Possible breakfast stop</b><br>Wimpy · Mbhashe Mall, Dutywa<br>About 10:30–10:45 a.m. · Open in Google Maps</a>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Dec 27</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/eastern-cape" target="_blank" rel="noopener noreferrer">Eastern Cape traffic</a></div>
@@ -828,11 +917,11 @@ Note: This route has tolls
 <span class="big">Dining:</span> Self-catering accommodation<br><br>
 <span class="big">Route From Kokstad:</span><br>
 Origin: ANEW Resort Ingeli Forest — Kokstad<br>
-Destination: Beacon Bay / East London<br>
+Destination: MaeStorm Gardens, 11 Flamingo Crescent, Bonza Bay, East London<br>
 <span class="big">Suggested Refuel Stop:</span> Kei Cuttings / Kei Bridge Ultra City (N2) — controlled, busy stop with fuel, bathrooms, and food (avoid stopping in Mthatha)<br>
-<span class="big">Travel Time:</span> <span class="big">6 hr 17 min</span><br>
-<span class="big">Distance:</span> <span class="big">426 km</span><br>
-Roads To Use: N2<br><br>
+<span class="big">Bypass driving estimate:</span> <span class="big">About 6 hr 48 min</span> before breaks<br>
+<span class="big">Distance:</span> <span class="big">About 432 km</span><br>
+Roads To Use: N2 with the Mthatha truck bypass<br><br>
 <span class="big">Arrival Notes:</span><br>
 Via N2 offramp Beacon Bay or Batting Bridge from East London Airport<br>
 Continue to Bonza Bay Road, downhill toward the beach<br>
@@ -844,6 +933,10 @@ Property is at the junction of Plover Crescent and Flamingo Crescent<br>
 
 <section class="section" id="kenton-on-sea" data-start="2026-12-28" data-end="2026-12-30">
 <div class="title">Mon Dec 28–Wed Dec 30 — Kenton-on-Sea (2 Nights)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=-32.96823883%2C27.95579147&amp;destination=Kenton-on-Sea%2C%206191%2C%20South%20Africa&amp;travelmode=driving&amp;waypoints=Port%20Alfred%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Google Maps · Bonza Bay → Kenton-on-Sea via the R72</a>
+  <div class="trip-note">Town only. Use your hosts’ pin for the last stretch.</div>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Dec 28–29</span> <a href="https://padvark.co.za/traffic/eastern-cape" target="_blank" rel="noopener noreferrer">Eastern Cape traffic</a></div>
@@ -867,6 +960,13 @@ Roads To Use: R72
 
 <section class="section" id="gardenroute" data-start="2026-12-30" data-end="2026-12-31">
 <div class="title">Wed Dec 30–Thu Dec 31 — Storms River (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kenton-on-Sea%2C%206191%2C%20South%20Africa&amp;destination=54%20Formosa%20Street%2C%20Storms%20River%2C%206308%2C%20South%20Africa&amp;travelmode=driving&amp;waypoints=Colchester%2C%20Eastern%20Cape%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Google Maps · Kenton-on-Sea → 54 Formosa St, Storms River</a>
+  <div class="trip-note">Via the R72 and N2. Open the Addo or Storms River Mouth pin separately if visiting a park.</div>
+  <details class="trip-places"><summary>Other places on Google Maps</summary>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Addo%20Elephant%20National%20Park%20Main%20Camp%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Addo Elephant National Park Main Camp</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Storms%20River%20Mouth%20Rest%20Camp%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Storms River Mouth Rest Camp</a></details>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Dec 30</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/eastern-cape" target="_blank" rel="noopener noreferrer">Eastern Cape traffic</a></div>
@@ -886,12 +986,11 @@ Roads To Use: R72
 Origin: Kenton-on-Sea, 6191, South Africa<br>
 Destination: Storms River Forest Lodge, 54 Formosa St<br>
 <span class="big">Suggested Refuel Stop:</span> Port Elizabeth (Gqeberha) — safest major stop before Garden Route stretch<br>
-<span class="big">Travel Time:</span> <span class="big">6 hr 6 min</span><br>
+<span class="big">Direct drive estimate:</span> <span class="big">6 hr 6 min</span> before park visits<br>
 <span class="big">Distance:</span> <span class="big">374 km</span><br>
-Roads To Use: R72 (coastal)<br>
+Roads To Use: R72 (coastal) and N2<br>
 Note: This route may include restricted/private road segments<br>
-<span class="big">Google Maps Route:</span><br>
-<a href="https://maps.app.goo.gl/XmXV6UrbkfA8dgYs9" target="_blank">Open Full Route in Google Maps</a><br><br>
+<br>
 <span class="big">Build Around This:</span><br>
 Addo Elephant National Park (day visit) — <span class="save">R1,810<span class="usd-equiv"> (≈ US$104.19)</span> Saved</span><br>
 Storms River Mouth<br>
@@ -903,6 +1002,14 @@ SANParks Entry (Garden Route NP) — <a href="https://www.sanparks.org/tickets" 
 
 <section class="section" id="knysna" data-start="2026-12-31" data-end="2027-01-02">
 <div class="title">Thu Dec 31–Sat Jan 2 — Knysna / Robberg / Knysna Heads (2 Nights)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=54%20Formosa%20Street%2C%20Storms%20River%2C%206308%2C%20South%20Africa&amp;destination=Fitchat%20Street%2C%20Knysna%2C%206570%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Storms River → Fitchat Street, Knysna</a>
+  <div class="trip-note">Street only. No building number is listed.</div>
+  <details class="trip-places"><summary>Other places on Google Maps</summary>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Knysna%20Heads%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Knysna Heads</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Plettenberg%20Bay%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Plettenberg Bay</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Robberg%20Nature%20Reserve%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Robberg Nature Reserve</a></details>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Dec 31</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/western-cape" target="_blank" rel="noopener noreferrer">Western Cape traffic</a></div>
@@ -941,12 +1048,21 @@ Destination: 19 Belair Drive, Constantia Upper, Cape Town, 7800<br>
 <span class="big">Planning Distance:</span> <span class="big">about 490–500 km</span><br>
 Roads To Use: N2, then follow navigation to Constantia Upper.<br>
 Allow about 6½–7½ hours including breaks and holiday traffic. These are area-based planning estimates; use the address-to-address directions for the final route and current travel time.<br>
-<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Fitchat+Street,+Knysna,+South+Africa&amp;destination=19+Belair+Drive,+Constantia,+Cape+Town,+South+Africa&amp;travelmode=driving" target="_blank">Open Knysna accommodation → Constantia accommodation directions</a><br>
+<a href="#capetown" target="_blank">Open the Cape Town panel for the Jan 2 route</a><br>
 <span class="small">Planning reference: <a href="https://www.rome2rio.com/s/Knysna/Constantia-Western-Cape-South-Africa" target="_blank">Knysna → Constantia</a> lists approximately 489 km / 5 hr 21 min to the area; the allowance above includes the final local approach.</span>
 </section>
 
 <section class="section" id="capetown" data-start="2027-01-02" data-end="2027-01-08">
 <div class="title">Sat Jan 2–Fri Jan 8 — Cape Town (6 Nights)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Fitchat%20Street%2C%20Knysna%2C%206570%2C%20South%20Africa&amp;destination=19%20Belair%20Drive%2C%20Constantia%20Upper%2C%20Cape%20Town%2C%207800%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Knysna → 19 Belair Drive, Constantia</a>
+  <details class="trip-places"><summary>Other places on Google Maps</summary>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Table%20Mountain%20Lower%20Cable%20Station%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Table Mountain Lower Cable Station</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Boulders%20Beach%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Boulders Beach</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Cape%20Point%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Cape Point</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Simon%E2%80%99s%20Town%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Simon’s Town</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Cape%20Winelands%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Cape Winelands</a></details>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Jan 2</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/western-cape" target="_blank" rel="noopener noreferrer">Western Cape traffic</a></div>
@@ -980,6 +1096,11 @@ Address: 76 Janssens Avenue or 3 Barlinka Rd (2 entrances), Table View, Cape Tow
 
 <section class="section" id="return" data-start="2027-01-08" data-end="2027-01-10">
 <div class="title">Fri Jan 8–Sun Jan 10 — Oudtshoorn / Cango Caves (2 Nights)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=19%20Belair%20Drive%2C%20Constantia%20Upper%2C%20Cape%20Town%2C%207800%2C%20South%20Africa&amp;destination=De%20Oude%20Meul%20Country%20Lodge%2C%20R328%2C%20Oudtshoorn%2C%20South%20Africa&amp;travelmode=driving&amp;waypoints=Montagu%2C%20Western%20Cape%2C%20South%20Africa%7CBarrydale%2C%20Western%20Cape%2C%20South%20Africa%7CCalitzdorp%2C%20Western%20Cape%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Google Maps · Constantia → De Oude Meul via Route 62</a>
+  <details class="trip-places"><summary>Other places on Google Maps</summary>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Cango%20Caves%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Cango Caves</a></details>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Jan 8</span> <a href="https://gis.westerncape.gov.za/portal/apps/experiencebuilder/experience/?id=41552d95f9ea448baa1f6ccb6ea5d50c&amp;page=Page&amp;views=Legend" target="_blank" rel="noopener noreferrer">Western Cape closure map</a> <a href="https://padvark.co.za/traffic/western-cape" target="_blank" rel="noopener noreferrer">Western Cape traffic</a></div>
@@ -1011,6 +1132,9 @@ Then drive onward to Beaufort West
 
 <section class="section" id="beaufort-west" data-start="2027-01-10" data-end="2027-01-11">
 <div class="title">Sun Jan 10–Mon Jan 11 — Beaufort West (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=De%20Oude%20Meul%20Country%20Lodge%2C%20R328%2C%20Oudtshoorn%2C%20South%20Africa&amp;destination=17%20Weideman%20Street%2C%20Beaufort%20West%2C%206970%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · De Oude Meul → 17 Weideman St, Beaufort West</a>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Jan 10</span> <a href="https://liveroads.co.za/road/n12" target="_blank" rel="noopener noreferrer">N12 traffic</a> <a href="https://gis.westerncape.gov.za/portal/apps/experiencebuilder/experience/?id=41552d95f9ea448baa1f6ccb6ea5d50c&amp;page=Page&amp;views=Legend" target="_blank" rel="noopener noreferrer">Western Cape closure map</a></div>
@@ -1032,6 +1156,9 @@ Roads To Use: N12
 
 <section class="section" id="bloemfontein" data-start="2027-01-11" data-end="2027-01-12">
 <div class="title">Mon Jan 11–Tue Jan 12 — Bloemfontein (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=17%20Weideman%20Street%2C%20Beaufort%20West%2C%206970%2C%20South%20Africa&amp;destination=136%20Haldon%20Road%2C%20Gardenia%20Park%2C%20Bloemfontein%2C%209301%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Beaufort West → 136 Haldon Rd, Bloemfontein</a>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Jan 11</span> <a href="https://liveroads.co.za/road/n1" target="_blank" rel="noopener noreferrer">N1 traffic</a></div>
@@ -1055,6 +1182,9 @@ Roads To Use: N1
 
 <section class="section" id="benoni" data-start="2027-01-12" data-end="2027-01-14">
 <div class="title">Tue Jan 12–Thu Jan 14 — Benoni (Luke Meyer) (2 Nights)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=136%20Haldon%20Road%2C%20Gardenia%20Park%2C%20Bloemfontein%2C%209301%2C%20South%20Africa&amp;destination=5%20Madeley%20Street%2C%20Rynfield%2C%20Benoni%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Bloemfontein → 5 Madeley St, Benoni</a>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Jan 12</span> <a href="https://liveroads.co.za/road/n1" target="_blank" rel="noopener noreferrer">N1 traffic</a> <a href="https://www.i-traffic.co.za/map" target="_blank" rel="noopener noreferrer">SANRAL traffic map</a></div>
@@ -1081,6 +1211,12 @@ No accommodation cost for these nights
 
 <section class="section" id="pilanesberg" data-start="2027-01-14" data-end="2027-01-16">
 <div class="title">Thu Jan 14–Sat Jan 16 — Two Wild Olives — Shumba Self-Catering Unit (2 Nights)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=5%20Madeley%20Street%2C%20Rynfield%2C%20Benoni%2C%20South%20Africa&amp;destination=Sun%20City%20Resort%2C%20North%20West%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Benoni → Sun City</a>
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sun%20City%20Resort%2C%20North%20West%2C%20South%20Africa&amp;destination=768%20Kwena%20Drive%2C%20Mogwase%20Unit%204%2C%200314%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Sun City → Two Wild Olives, Mogwase</a>
+  <details class="trip-places"><summary>Other places on Google Maps</summary>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Pilanesberg%20National%20Park%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Pilanesberg National Park</a></details>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Jan 14</span> <a href="https://x.com/BakwenaN1N4" target="_blank" rel="noopener noreferrer">Bakwena N4 alerts on X</a> <a href="https://www.i-traffic.co.za/map" target="_blank" rel="noopener noreferrer">SANRAL traffic map</a></div>
@@ -1124,6 +1260,10 @@ Note: This route has tolls.
 
 <section class="section" id="ukutula" data-start="2027-01-16" data-end="2027-01-17">
 <div class="title">Sat Jan 16–Sun Jan 17 — Ukutula Lion Lodge & Research Centre (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=768%20Kwena%20Drive%2C%20Mogwase%20Unit%204%2C%200314%2C%20South%20Africa&amp;destination=Ukutula%20Lion%20Lodge%20and%20Research%20Centre%2C%20Brits%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Mogwase → Ukutula Lion Lodge</a>
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Ukutula%20Lion%20Lodge%20and%20Research%20Centre%2C%20Brits%2C%20South%20Africa&amp;destination=O.R.%20Tambo%20International%20Airport%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · 17 Jan · Ukutula → O.R. Tambo</a>
+</div>
 <div class="traffic-links">
   <strong>Check before driving</strong>
   <div class="traffic-row"><span>Jan 16 · Ukutula</span> <a href="https://x.com/BakwenaN1N4" target="_blank" rel="noopener noreferrer">Bakwena N4 alerts on X</a></div>
@@ -1163,6 +1303,10 @@ CarFlexi return booking shows 17:30, but plan an earlier return for the 19:45 LH
 
 <section class="section" id="houstonreturn" data-start="2027-01-18" data-end="2027-01-19">
 <div class="title">Mon Jan 18–Tue Jan 19 — Houston Return Overnight (1 Night)</div>
+<div class="trip-links">
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=George%20Bush%20Intercontinental%20Airport%2C%20Houston%2C%20Texas%2C%20USA&amp;destination=125%20Airtex%20Drive%2C%20Houston%2C%20Texas%2C%20USA&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Houston airport → 125 Airtex Drive</a>
+  <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Augusto%20C%20Sandino%20International%20Airport%20Managua" target="_blank" rel="noopener noreferrer">Augusto C Sandino International Airport Managua</a>
+</div>
 <p><a href="#us-esim">Nomad US mobile data setup</a> · <a href="#return-flights">Return flight details</a></p>
 <div class="badges"><span class="badge green">CONFIRMED</span><span class="badge blue">FREE IAH SHUTTLE</span><span class="badge">BREAKFAST INCLUDED</span></div>
 <span class="big">Hotel:</span> Holiday Inn Express Hotel &amp; Suites Houston North Intercontinental by IHG<br>
@@ -1501,15 +1645,15 @@ Save PDFs + screenshots on phone and have passports available when entering park
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://padvark.co.za/traffic/kwazulu-natal" target="_blank" rel="noopener noreferrer">KwaZulu-Natal traffic</a></span>
 <span class="big">Saturday Dec 26</span> — Empangeni → Kokstad — <b>~385 km</b><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/kwazulu-natal" target="_blank" rel="noopener noreferrer">KwaZulu-Natal traffic</a></span>
-<span class="big">Sunday Dec 27</span> — Kokstad → East London / Beacon Bay — <b>~430 km</b><br>
+<span class="big">Sunday Dec 27</span> — Ingeli Forest → East London / Beacon Bay — <b>~430 km</b> · <a href="#beacon-bay">Mthatha bypass links</a><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/eastern-cape" target="_blank" rel="noopener noreferrer">Eastern Cape traffic</a></span>
-<span class="big">Monday Dec 28</span> — East London → Kenton-on-Sea — <b>~175 km</b><br>
+<span class="big">Monday Dec 28</span> — East London → Kenton-on-Sea — <b>~175 km</b> · <a href="#kenton-on-sea">Route</a><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://padvark.co.za/traffic/eastern-cape" target="_blank" rel="noopener noreferrer">Eastern Cape traffic</a></span>
 <span class="big">Tuesday Dec 29</span> — Kenton local / beach / family — <b>~50 km</b><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://padvark.co.za/traffic/eastern-cape" target="_blank" rel="noopener noreferrer">Eastern Cape traffic</a></span>
-<span class="big">Wednesday Dec 30</span> — Kenton → Addo / sightseeing → Storms River — <b>~420 km</b><br>
+<span class="big">Wednesday Dec 30</span> — Kenton → Addo / sightseeing → Storms River — <b>~420 km</b> · <a href="#gardenroute">Routes and park pins</a><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/eastern-cape" target="_blank" rel="noopener noreferrer">Eastern Cape traffic</a></span>
-<span class="big">Thursday Dec 31</span> — Storms River / Tsitsikamma → Knysna — <b>~130 km</b><br>
+<span class="big">Thursday Dec 31</span> — Storms River / Tsitsikamma → Knysna — <b>~130 km</b> · <a href="#knysna">Route</a><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/western-cape" target="_blank" rel="noopener noreferrer">Western Cape traffic</a></span>
 <span class="big">Friday Jan 1</span> — Knysna → Robberg / Heads / local sightseeing — <b>~100 km</b><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://padvark.co.za/traffic/western-cape" target="_blank" rel="noopener noreferrer">Western Cape traffic</a> <a href="https://gis.westerncape.gov.za/portal/apps/experiencebuilder/experience/?id=41552d95f9ea448baa1f6ccb6ea5d50c&amp;page=Page&amp;views=Legend" target="_blank" rel="noopener noreferrer">Western Cape closure map</a></span>
