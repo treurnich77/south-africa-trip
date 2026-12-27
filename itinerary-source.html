@@ -251,6 +251,19 @@ hr{border:none;border-top:1px solid rgba(110,61,29,.25);margin:18px 0}
 .usd-equiv{color:#285b39;font-weight:700;font-size:.92em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .usd-cell{font-size:12px;display:inline-block;margin-top:2px}
 .badge .usd-equiv{color:inherit;font-size:inherit;font-weight:inherit}
+@media screen{
+  a:is(.trip-map,.trip-pin,.trip-breakfast,.skukuza-map,[href*="google.com/maps"],[href*="maps.app.goo.gl"]){
+    color:#004baa;background:#e7f3ff;text-decoration:underline;
+    text-decoration-thickness:1.5px;text-underline-offset:.19em;overflow-wrap:anywhere;
+  }
+  a.trip-map{background:#0058bd;color:white;line-height:1.55}
+  a.trip-map:is(:hover,:active){background:#003f90}
+  a:is(.trip-map,.trip-pin,.trip-breakfast,.skukuza-map):focus-visible{
+    outline:3px solid #092d55;outline-offset:3px
+  }
+  a.trip-breakfast b{color:#004baa}
+}
+@media screen{a.trip-map::after,a.trip-pin::after{content:"\00a0↗"}}
 </style>
 </head>
 <body>
