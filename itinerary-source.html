@@ -264,6 +264,29 @@ hr{border:none;border-top:1px solid rgba(110,61,29,.25);margin:18px 0}
   a.trip-breakfast b{color:#004baa}
 }
 @media screen{a.trip-map::after,a.trip-pin::after{content:"\00a0↗"}}
+.nav .date-jumps{position:sticky;left:0;z-index:1;display:inline-flex;gap:5px;vertical-align:middle;background:#1f211b;padding-right:8px;border-radius:24px}
+.nav .date-jumps button{position:static;font-size:14px;min-height:42px;margin:0}
+.nav .date-jumps button+button{background:#fbf4e8;color:#244b67}
+.nav .date-jumps button:focus-visible{outline:2px solid white;outline-offset:2px}
+.day-plan.drive-day{border:1px solid #d7c5a6;border-left:0;padding:0;background:#fffcf6;overflow:hidden;line-height:1.35;margin:0 0 14px}
+.drive-day h2{margin:0;padding:12px 15px;font-size:17px;background:#244b67;color:#fff}
+.drive-day .step{display:grid;grid-template-columns:5.25rem minmax(0,1fr);gap:5px;padding:12px 14px;border-top:1px solid #e7ddcb;align-items:baseline}
+.drive-day .leave{background:#fff1d0;border-left:4px solid #c28422;padding-left:10px}
+.drive-day time{font-weight:900;font-size:21px;color:#8a2b20;font-variant-numeric:tabular-nums}
+.drive-day strong{font-size:17px;display:block;color:#243e4d;line-height:1.25}
+.drive-day .detail{display:block;font-size:15px;color:#49483f;margin-top:4px}
+.drive-day .leg{display:inline-flex;align-items:center;min-height:38px;padding:4px 9px;margin-top:6px;font-weight:700;font-size:14px;border-radius:7px}
+.drive-day .leg:focus-visible{outline:2px solid #244b67;outline-offset:2px}
+.drive-day .leg::after{content:"\00a0↗"}
+.drive-day .step:last-child{background:#f3f0e8}
+@media(max-width:400px){
+  .drive-day .step{grid-template-columns:4.4rem minmax(0,1fr);padding:11px 10px}
+  .drive-day .leave{padding-left:6px}
+  .drive-day time{font-size:20px}
+  .drive-day strong{font-size:16px}
+  .drive-day h2{font-size:16px;padding:11px 12px}
+}
+@media print{.drive-day h2{color:var(--ink);background:none}.drive-day .step{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -274,7 +297,7 @@ hr{border:none;border-top:1px solid rgba(110,61,29,.25);margin:18px 0}
 </header>
 
 <nav class="nav">
-<button id="jump-today" type="button" hidden>Today</button>
+<span class="date-jumps"><button id="jump-today" type="button" hidden>Today</button><button id="jump-tomorrow" type="button" hidden>Tomorrow</button></span>
 <a href="#flights">Flights</a>
 <a href="#car">Car</a>
 <a href="#insurance">Insurance</a>
@@ -1005,17 +1028,53 @@ Roads To Use: R72
 <a class="trip-pin" href="https://www.sanparks.org/parks/addo-elephant/travel/directions-distances" target="_blank" rel="noopener noreferrer">SANParks · Addo gate directions and distances</a>
 <span class="big">Build Around This:</span><br>
 Addo Elephant National Park (day visit) — <span class="save">R1,810<span class="usd-equiv"> (≈ US$104.19)</span> Saved</span><br>
-Storms River Mouth / suspension bridge walk — optional, time permitting.<br><br>
+<a class="trip-pin" href="#knysna-dec-31">Thu 31 Dec · Leave at 08:00 for the suspension bridge and Knysna</a>
 <span class="big">Tickets / Pre-Book:</span><br>
 SANParks Entry (Garden Route NP) — <a href="https://www.sanparks.org/tickets" target="_blank">Buy Online</a>
 </section>
 
 <section class="section" id="knysna" data-start="2026-12-31" data-end="2027-01-02">
 <div class="title">Thu Dec 31–Sat Jan 2 — Knysna / Robberg / Knysna Heads (2 Nights)</div>
+<div class="day-plan drive-day" id="knysna-dec-31" data-date="2026-12-31" aria-labelledby="knysna-plan-title" role="region">
+  <h2 id="knysna-plan-title">Thu 31 Dec · Storms River to Knysna</h2>
+  <div class="step leave">
+    <time datetime="2026-12-31T08:00+02:00">08:00</time>
+    <div><strong>Check out and leave Storms River Village</strong><span class="detail">Pack the car first. Allow 25 min to Storms River Mouth. Take your Wild Card and IDs.</span>
+      <a class="leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=54%20Formosa%20Street%2C%20Storms%20River%2C%206308%2C%20South%20Africa&amp;destination=-34.0239%2C23.8973&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Drive to the Mouth</a></div>
+  </div>
+  <div class="step">
+    <time datetime="2026-12-31T08:30+02:00">08:30</time>
+    <div><strong>Walk to the suspension bridge</strong><span class="detail">Start at Sandy Bay. Allow 75–90 min there and back with photos. Skip the lookout climb and waterfall trail.</span></div>
+  </div>
+  <div class="step leave">
+    <time datetime="2026-12-31T10:30+02:00">10:30</time>
+    <div><strong>Leave the park for Knysna Heads</strong><span class="detail">N2 via Plettenberg Bay. Allow 1½ hours driving, excluding stops.</span>
+      <a class="leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=-34.0239%2C23.8973&amp;destination=Eastern%20Head%20View%20Point%2C%20Coney%20Glen%20Road%2C%20Knysna%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Drive to the Heads</a></div>
+  </div>
+  <div class="step">
+    <time datetime="2026-12-31T12:00+02:00">12:00</time>
+    <div><strong>Eastern Head viewpoint</strong><span class="detail">Allow 30 min for the views, then head to the Waterfront.</span>
+      <a class="leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Eastern%20Head%20View%20Point%2C%20Coney%20Glen%20Road%2C%20Knysna%2C%20South%20Africa&amp;destination=Knysna%20Waterfront%2C%2021%20Waterfront%20Drive%2C%20Knysna%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Drive to the Waterfront</a></div>
+  </div>
+  <div class="step">
+    <time datetime="2026-12-31T12:45+02:00">12:45</time>
+    <div><strong>Lunch at Knysna Waterfront</strong><span class="detail">Enjoy a stroll along the lagoon before check-in.</span></div>
+  </div>
+  <div class="step">
+    <time datetime="2026-12-31T15:00+02:00">15:00</time>
+    <div><strong>Apartment check-in</strong><span class="detail">After 15:00 · Knysna Airy Town Apartment, Fitchat Street. Use the keypad and your host’s exact pin.</span>
+      <a class="leg" href="https://www.google.com/maps/dir/?api=1&amp;origin=Knysna%20Waterfront%2C%2021%20Waterfront%20Drive%2C%20Knysna%2C%20South%20Africa&amp;destination=Fitchat%20Street%2C%20Knysna%2C%206570%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Drive to Fitchat Street</a></div>
+  </div>
+  <div class="step">
+    <time datetime="2026-12-31T18:30+02:00">18:30</time>
+    <div><strong>Optional: Knysna West meeting</strong><span class="detail">Time from your itinerary. <a href="https://hub.jw.org/meetings/en/goto/entry-point/meetings" target="_blank" rel="noopener noreferrer">Confirm on JW.org</a> before leaving.</span></div>
+  </div>
+</div>
 <div class="trip-links">
-  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=54%20Formosa%20Street%2C%20Storms%20River%2C%206308%2C%20South%20Africa&amp;destination=Fitchat%20Street%2C%20Knysna%2C%206570%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google Maps · Storms River → Fitchat Street, Knysna</a>
-  <div class="trip-note">Street only. No building number is listed.</div>
-  <details class="trip-places"><summary>Other places on Google Maps</summary>
+  <a class="trip-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=54%20Formosa%20Street%2C%20Storms%20River%2C%206308%2C%20South%20Africa&amp;destination=Fitchat%20Street%2C%20Knysna%2C%206570%2C%20South%20Africa&amp;travelmode=driving&amp;waypoints=-34.0239%2C23.8973%7CEastern%20Head%20View%20Point%2C%20Coney%20Glen%20Road%2C%20Knysna%2C%20South%20Africa%7CKnysna%20Waterfront%2C%2021%20Waterfront%20Drive%2C%20Knysna%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Google Maps · Full drive via the Mouth, Heads &amp; Waterfront</a>
+  <div class="trip-note">About 124 km · 2 hr 16 min driving only. Allow extra time for queues and parking. The last pin is for Fitchat Street, not a specific building.</div>
+  <details class="trip-places"><summary>Direct route and other places</summary>
+  <a class="trip-pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=54%20Formosa%20Street%2C%20Storms%20River%2C%206308%2C%20South%20Africa&amp;destination=Fitchat%20Street%2C%20Knysna%2C%206570%2C%20South%20Africa&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Direct only · Skip the park and drive to Fitchat Street</a>
   <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Knysna%20Heads%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Knysna Heads</a>
   <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Plettenberg%20Bay%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Plettenberg Bay</a>
   <a class="trip-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Robberg%20Nature%20Reserve%2C%20South%20Africa" target="_blank" rel="noopener noreferrer">Robberg Nature Reserve</a></details>
@@ -1039,16 +1098,12 @@ SANParks Entry (Garden Route NP) — <a href="https://www.sanparks.org/tickets" 
 <span class="big">Dining:</span> Self-catering accommodation<br><br>
 <span class="big">Wild Card:</span> Included (CapeNature — Robberg)<br>
 <span class="save">Wild Card Savings:</span> R300<span class="usd-equiv"> (≈ US$17.27)</span> Saved<br>
-<span class="big">Build Around These:</span><br>
-Robberg Nature Reserve<br>
-Knysna Heads<br>
-Plettenberg Bay base option<br><br>
+<span class="big">Fri Jan 1:</span> Robberg Nature Reserve near Plettenberg Bay. Keep the morning free for the walk.<br><br>
 <span class="big">Tickets / Pre-Book:</span><br>
 Robberg Nature Reserve — <a href="https://booking.capenature.co.za/booking/Robberg" target="_blank">Book Entry</a><br><br>
 <span class="big">Possible Meeting:</span><br>
 Knysna West Congregation<br>
-Thursday — 6:30 PM<br>
-Sunday — 11:00 AM<br>
+Thu Dec 31 — 18:30 (check before attending)<br>
 Address: Cnr Gray and Thesen Hill Street, Knysna, 6570<br>
 Distance: ~0.7 km from accommodation<br><br>
 <span class="big">Route To Cape Town — Sat Jan 2:</span><br>
@@ -1680,9 +1735,9 @@ Save PDFs + screenshots on phone and have passports available when entering park
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://padvark.co.za/traffic/eastern-cape" target="_blank" rel="noopener noreferrer">Eastern Cape traffic</a></span>
 <span class="big">Wednesday Dec 30</span> — Kenton → Nanaga → Paterson → Addo → Colchester → Storms River — <b>~420 km</b> · <a href="#gardenroute">Addo entry and exit routes</a><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/eastern-cape" target="_blank" rel="noopener noreferrer">Eastern Cape traffic</a></span>
-<span class="big">Thursday Dec 31</span> — Storms River / Tsitsikamma → Knysna — <b>~130 km</b> · <a href="#knysna">Route</a><br>
+<span class="big">Thursday Dec 31</span> — Storms River Village → Mouth Trail → Knysna Heads → Waterfront → Fitchat Street — <b>~130 km</b> · <a href="#knysna-dec-31">08:00 departure &amp; day plan</a><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/western-cape" target="_blank" rel="noopener noreferrer">Western Cape traffic</a></span>
-<span class="big">Friday Jan 1</span> — Knysna → Robberg / Heads / local sightseeing — <b>~100 km</b><br>
+<span class="big">Friday Jan 1</span> — Knysna → Robberg / Plettenberg Bay / local sightseeing — <b>~100 km</b><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://padvark.co.za/traffic/western-cape" target="_blank" rel="noopener noreferrer">Western Cape traffic</a> <a href="https://gis.westerncape.gov.za/portal/apps/experiencebuilder/experience/?id=41552d95f9ea448baa1f6ccb6ea5d50c&amp;page=Page&amp;views=Legend" target="_blank" rel="noopener noreferrer">Western Cape closure map</a></span>
 <span class="big">Saturday Jan 2</span> — Knysna → Cape Town / Constantia via Clarence Drive — <b>~535 km</b><br>
 <span class="traffic-row traffic-day"><span>Traffic:</span> <a href="https://liveroads.co.za/road/n2" target="_blank" rel="noopener noreferrer">N2 traffic</a> <a href="https://padvark.co.za/traffic/western-cape" target="_blank" rel="noopener noreferrer">Western Cape traffic</a></span>
@@ -1735,6 +1790,7 @@ Save PDFs + screenshots on phone and have passports available when entering park
   const stops = [...document.querySelectorAll('.section[data-start]')];
   const dayPlans = [...document.querySelectorAll('.day-plan[data-date]')];
   const todayButton = document.getElementById('jump-today');
+  const tomorrowButton = document.getElementById('jump-tomorrow');
   const todayBadge = document.createElement('span');
   todayBadge.className = 'badge green today';
   todayBadge.textContent = 'Today';
@@ -1898,6 +1954,14 @@ Save PDFs + screenshots on phone and have passports available when entering park
   let currentStop;
   let currentDayPlan;
 
+  let tomorrowTarget;
+  function planFor(date) {
+    return dayPlans.find(plan => plan.dataset.date === date) || stops.findLast(stop => {
+      const {start, end = start} = stop.dataset;
+      return start <= date && date <= end;
+    });
+  }
+
   function updateTripDate() {
     updateBudgetProgress();
     const parts = Object.fromEntries(tripDate.formatToParts(new Date()).map(({type, value}) => [type, value]));
@@ -1905,12 +1969,14 @@ Save PDFs + screenshots on phone and have passports available when entering park
     if (date === shownDate) return false;
     shownDate = date;
 
-    currentDayPlan = dayPlans.find(plan => plan.dataset.date === date);
     // An explicit day plan takes precedence on dates shared by two stops.
-    currentStop = currentDayPlan?.closest('.section') || stops.findLast(stop => {
-      const {start, end = start} = stop.dataset;
-      return start <= date && date <= end;
-    });
+    const target = planFor(date);
+    currentDayPlan = target?.matches('.day-plan') ? target : null;
+    currentStop = target?.closest('.section');
+    const nextDate = new Date(Date.parse(date + 'T00:00:00Z') + dayMs).toISOString().slice(0,10);
+    tomorrowTarget = planFor(nextDate);
+    const sameStay = tomorrowTarget === target && target?.matches('.section');
+    tomorrowButton.hidden = !tomorrowTarget || sameStay;
 
     for (const stop of stops) {
       stop.classList.toggle('is-past', (stop.dataset.end || stop.dataset.start) < date);
@@ -1936,6 +2002,12 @@ Save PDFs + screenshots on phone and have passports available when entering park
     if (updateTripDate()) jumpToToday();
   }
 
+  tomorrowButton.addEventListener('click', () => {
+    updateTripDate();
+    if (!tomorrowTarget || tomorrowButton.hidden) return;
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    tomorrowTarget.scrollIntoView({block: 'start', behavior: 'instant'});
+  });
   todayButton.addEventListener('click', () => {
     updateTripDate();
     if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
